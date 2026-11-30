@@ -217,6 +217,11 @@ class Ruz(unittest.TestCase):
         self.assertEqual(got["revenue_year"], "2025")
         self.assertEqual(got["revenue_currency"], "EUR")
         self.assertEqual(got["employees_max"], "4")
+        self.assertEqual(got["hq_region_code"], "SK-TC")  # RÚZ kraj fills a missing region
+        with unittest.mock.patch.object(src, "http_json", side_effect=fake), \
+                unittest.mock.patch("time.sleep"):
+            kept = src.details({"company_id": "36350681", "hq_region_code": "SK-BL"})
+        self.assertNotIn("hq_region_code", kept)
 
 
 class Registry(unittest.TestCase):

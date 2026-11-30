@@ -38,6 +38,9 @@ Verified against production (2026-11-30):
 |                               | vyrovnanie, nútená správa -> `insolvency`; likvidácia,    |
 |                               | zrušenie, dedičstvo, pozastavená činnosť -> skipped.      |
 |                               | "Bez záznamu" = no status                               |
+| Region gaps                   | ~5 % of export addresses lack a municipality code (41 of  |
+|                               | 100 in one pull): filled from RÚZ `kraj` in details()     |
+| Politeness                    | 0.5 s between RÚZ calls (~5 per company, ~3.5 s)          |
 | Website                       | not provided                                              |
 """
 
@@ -62,7 +65,8 @@ from grizly.util import age_years, fold
 RPO = "https://api.statistics.sk/rpo/v1"
 RUZ = "https://www.registeruz.sk/cruz-public/api"
 BUCKET = "https://frkqbrydxwdp.compat.objectstorage.eu-frankfurt-1.oraclecloud.com/susr-rpo"
-DELAY = 0.2
+DELAY = 0.2       # RPO API
+RUZ_DELAY = 0.5   # RÚZ has no published limit: stay well under 2 req/s
 INDEX_VERSION = 1
 
 # NUTS 3 (RPO municipality code prefix, RÚZ `kraj`) -> (ISO 3166-2:SK, name)
@@ -399,16 +403,19 @@ class RpoSource(Source):
             if unit:
                 out.update(employees_from_unit(unit))
                 out.update(self.ruz_revenue(unit))
+                kraj = KRAJE.get(str(unit.get("kraj") or ""))
+                if kraj and not row.get("hq_region_code"):  # RPO address without a code
+                    out["hq_region_code"], out["hq_region"] = kraj
         return out
 
     def ruz_unit(self, ico: str) -> dict[str, Any]:
         ids = (self.http_json(f"{RUZ}/uctovne-jednotky?zmenene-od=2000-01-01&ico={ico}")
                or {}).get("id") or []
-        time.sleep(DELAY)
+        time.sleep(RUZ_DELAY)
         units = []
         for uid in ids[:3]:
             u = self.http_json(f"{RUZ}/uctovna-jednotka?id={uid}") or {}
-            time.sleep(DELAY)
+            time.sleep(RUZ_DELAY)
             if u and u.get("stav") != "ZMAZANÉ":
                 units.append(u)
         units.sort(key=lambda u: str(u.get("datumPoslednejUpravy") or ""))
@@ -419,7 +426,7 @@ class RpoSource(Source):
         statements = []
         for sid in ids:  # ids grow over time; the latest year is among the top three
             s = self.http_json(f"{RUZ}/uctovna-zavierka?id={sid}") or {}
-            time.sleep(DELAY)
+            time.sleep(RUZ_DELAY)
             if s.get("idUctovnychVykazov") and not s.get("konsolidovana"):
                 statements.append(s)
         statements.sort(key=lambda s: str(s.get("obdobieDo") or ""), reverse=True)
@@ -429,7 +436,7 @@ class RpoSource(Source):
                 return {}  # before the euro: SKK, not worth a conversion
             for rid in s["idUctovnychVykazov"]:
                 report = self.http_json(f"{RUZ}/uctovny-vykaz?id={rid}") or {}
-                time.sleep(DELAY)
+                time.sleep(RUZ_DELAY)
                 template = self.template(str(report.get("idSablony") or ""))
                 value = revenue_from_report(report, template) if template else None
                 if value is not None:
@@ -442,7 +449,7 @@ class RpoSource(Source):
             return {}
         if tid not in self._templates:
             self._templates[tid] = self.http_json(f"{RUZ}/sablona?id={tid}") or {}
-            time.sleep(DELAY)
+            time.sleep(RUZ_DELAY)
         return self._templates[tid]
 
     # ------------------------------------------------------------ live checks
