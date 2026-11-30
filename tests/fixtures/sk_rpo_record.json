@@ -1,0 +1,180 @@
+{
+ "id": 261131,
+ "identifiers": [
+  {
+   "value": "36350681",
+   "validFrom": "2006-01-12"
+  }
+ ],
+ "fullNames": [
+  {
+   "value": "motogp, s. r. o.",
+   "validFrom": "2006-01-12"
+  }
+ ],
+ "addresses": [
+  {
+   "validFrom": "2006-01-12",
+   "street": "Rozkvet",
+   "regNumber": 0,
+   "buildingNumber": "2054/113-48",
+   "postalCodes": [
+    "01701"
+   ],
+   "municipality": {
+    "value": "Považská Bystrica",
+    "code": "SK0226512842",
+    "codelistCode": "CL000025"
+   },
+   "country": {
+    "value": "Slovenská republika",
+    "code": "703",
+    "codelistCode": "CL000086"
+   }
+  }
+ ],
+ "legalForms": [
+  {
+   "value": {
+    "value": "Spoločnosť s ručením obmedzeným",
+    "code": "112",
+    "codelistCode": "CL000056"
+   },
+   "validFrom": "2006-01-12"
+  }
+ ],
+ "establishment": "2006-01-12",
+ "statutoryBodies": [
+  {
+   "stakeholderType": {
+    "value": "Konateľ",
+    "code": "3",
+    "codelistCode": "CL010113"
+   },
+   "validFrom": "2006-01-12",
+   "personName": {
+    "givenNames": [
+     "Ján"
+    ],
+    "familyNames": [
+     "Testovací"
+    ],
+    "givenFamilyNames": [
+     "Testovací"
+    ]
+   }
+  }
+ ],
+ "stakeholders": [
+  {
+   "stakeholderType": {
+    "value": "Spoločník v.o.s. / s.r.o.",
+    "code": "99",
+    "codelistCode": "CL010109"
+   },
+   "validFrom": "2023-02-16",
+   "personName": {
+    "givenNames": [
+     "Mária"
+    ],
+    "familyNames": [
+     "Ukážková"
+    ],
+    "givenFamilyNames": [
+     "Ukážková"
+    ]
+   }
+  },
+  {
+   "stakeholderType": {
+    "value": "Spoločník v.o.s. / s.r.o.",
+    "code": "99",
+    "codelistCode": "CL010109"
+   },
+   "validFrom": "2006-01-12",
+   "personName": {
+    "givenNames": [
+     "Peter"
+    ],
+    "familyNames": [
+     "Vzorový"
+    ],
+    "givenFamilyNames": [
+     "Vzorový"
+    ]
+   },
+   "validTo": "2023-02-15"
+  },
+  {
+   "stakeholderType": {
+    "value": "Spoločník v.o.s. / s.r.o.",
+    "code": "99",
+    "codelistCode": "CL010109"
+   },
+   "validFrom": "2019-07-25",
+   "personName": {
+    "givenNames": [
+     "Eva"
+    ],
+    "familyNames": [
+     "Pokusná"
+    ],
+    "givenFamilyNames": [
+     "Pokusná"
+    ]
+   },
+   "validTo": "2023-02-15"
+  },
+  {
+   "stakeholderType": {
+    "value": "Spoločník v.o.s. / s.r.o.",
+    "code": "99",
+    "codelistCode": "CL010109"
+   },
+   "validFrom": "2023-02-16",
+   "personName": {
+    "givenNames": [
+     "Ján"
+    ],
+    "familyNames": [
+     "Testovací"
+    ],
+    "givenFamilyNames": [
+     "Testovací"
+    ]
+   }
+  }
+ ],
+ "sourceRegister": {
+  "value": {
+   "value": "Obchodný register",
+   "code": "1",
+   "codelistCode": "CL010112"
+  },
+  "registrationOffices": [
+   {
+    "value": "Okresný súd Trenčín",
+    "validFrom": "2006-01-12"
+   }
+  ],
+  "registrationNumbers": [
+   {
+    "value": "Sro/16367/R",
+    "validFrom": "2006-01-12"
+   }
+  ]
+ },
+ "statisticalCodes": {
+  "statCodesActualization": "2026-01-01",
+  "mainActivity": {
+   "value": "Nešpecializovaný veľkoobchod",
+   "code": "4690",
+   "codelistCode": "CL010579"
+  },
+  "esa2010": {
+   "value": "Národné súkromné nefinančné korporácie",
+   "code": "11002",
+   "codelistCode": "CL010010"
+  }
+ }
+}

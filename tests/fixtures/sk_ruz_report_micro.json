@@ -1,0 +1,127 @@
+{
+ "id": 9900423,
+ "idUctovnejZavierky": 6639067,
+ "obsah": {
+  "tabulky": [
+   {
+    "nazov": {
+     "sk": "Strana aktív"
+    },
+    "data": []
+   },
+   {
+    "nazov": {
+     "sk": "Strana pasív"
+    },
+    "data": []
+   },
+   {
+    "nazov": {
+     "sk": "Výkaz ziskov a strát"
+    },
+    "data": [
+     "3429",
+     "24329",
+     "",
+     "",
+     "3429",
+     "24329",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "278",
+     "259",
+     "",
+     "",
+     "",
+     "",
+     "278",
+     "259",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "3151",
+     "24070",
+     "3151",
+     "24070",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "116",
+     "108",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "116",
+     "108",
+     "-116",
+     "-108",
+     "3035",
+     "23962",
+     "340",
+     "3595",
+     "",
+     "",
+     "2695",
+     "20367"
+    ]
+   }
+  ],
+  "titulnaStrana": {
+   "nazovUctovnejJednotky": "JHC, spol. s r.o.",
+   "ico": "31611541",
+   "dic": "2020690254",
+   "adresa": {
+    "ulica": "DANIELA DLABAČA",
+    "cislo": "769/21",
+    "psc": "01001",
+    "mesto": "ŽILINA"
+   },
+   "skNace": "70220",
+   "typZavierky": "Riadna",
+   "obdobieOd": "2025-01",
+   "obdobieDo": "2025-12",
+   "predchadzajuceObdobieOd": "2024-01",
+   "predchadzajuceObdobieDo": "2024-12",
+   "datumSchvalenia": "2026-02-11",
+   "datumZostavenia": "2026-02-10"
+  }
+ },
+ "pristupnostDat": "Verejné",
+ "datumPoslednejUpravy": "2026-02-13",
+ "zdrojDat": "FRSR",
+ "idSablony": 687,
+ "kodDanovehoUradu": "500"
+}

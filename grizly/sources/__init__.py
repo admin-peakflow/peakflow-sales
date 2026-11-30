@@ -6,11 +6,13 @@ from grizly.sources.base import Query, Source, SourceError
 from grizly.sources.cz_ares import AresSource
 from grizly.sources.fr_sirene import SireneSource
 from grizly.sources.no_brreg import BrregSource
+from grizly.sources.sk_rpo import RpoSource
 
 SOURCES: dict[str, type[Source]] = {
     AresSource.name: AresSource,
     BrregSource.name: BrregSource,
     SireneSource.name: SireneSource,
+    RpoSource.name: RpoSource,
 }
 
 

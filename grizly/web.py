@@ -32,13 +32,16 @@ FETCH_DELAY = 1.0  # politeness between requests to the same site
 # Paths that usually carry signal, by website language. English is always tried too.
 LANG_PATHS: dict[str, list[str]] = {
     "cs": ["/o-nas", "/onas", "/kontakt", "/kontakty", "/kariera", "/produkty", "/sluzby"],
-    "sk": ["/o-nas", "/kontakt", "/kariera", "/produkty", "/sluzby"],
+    "sk": ["/o-nas", "/o-spolocnosti", "/kontakt", "/kontakty", "/kariera", "/produkty",
+           "/sluzby"],
+    "hu": ["/rolunk", "/cegunkrol", "/kapcsolat", "/karrier", "/allasajanlatok", "/termekek",
+           "/szolgaltatasok"],
     "no": ["/om-oss", "/kontakt", "/kontakt-oss", "/karriere", "/jobb", "/produkter",
            "/tjenester"],
     "fr": ["/a-propos", "/qui-sommes-nous", "/contact", "/nous-contacter", "/carrieres",
            "/recrutement", "/produits", "/services"],
-    "de": ["/ueber-uns", "/uber-uns", "/kontakt", "/karriere", "/jobs", "/produkte",
-           "/leistungen", "/impressum"],
+    "de": ["/ueber-uns", "/uber-uns", "/unternehmen", "/kontakt", "/karriere", "/jobs",
+           "/produkte", "/leistungen", "/impressum"],
     "pl": ["/o-nas", "/kontakt", "/kariera", "/produkty", "/uslugi"],
     "en": ["/about", "/about-us", "/contact", "/contact-us", "/careers", "/jobs", "/products",
            "/services", "/team"],
@@ -49,18 +52,22 @@ LINK_HINTS = (
     "o-firme", "tym", "kdo-jsme", "about", "contact", "career", "job", "product", "service",
     "team", "om-oss", "karriere", "jobb", "tjenest", "propos", "qui-sommes", "carriere",
     "recrutement", "equipe", "ueber", "uber-uns", "leistung", "impressum", "uslugi",
+    "unternehmen", "spolocnost", "rolunk", "cegunk", "kapcsolat", "karrier", "allas", "termek",
+    "szolgaltatas",
 )
 SKIP_EXT = (".pdf", ".jpg", ".jpeg", ".png", ".zip", ".doc", ".css", ".js", ".xml", ".ico",
             ".webp", ".svg", ".woff", ".gif", ".mp4")
 PARKED = ("parkovaci stranka", "domena je na prodej", "domain is for sale", "this domain",
           "parked", "domenet er til salgs", "ce domaine est a vendre", "domain steht zum verkauf",
-          "domain kaufen", "buy this domain")
+          "domain kaufen", "buy this domain", "domena je na predaj", "ez a domain elado",
+          "domain elado")
 # Legal-form words and generic words removed before guessing a domain.
 NAME_NOISE = re.compile(
     r"\b(s\s?r\s?o|a\s?s|spol|v\s?o\s?s|k\s?s|druzstvo|asa|ans|da|enk|sa|sas|sasu|sarl|eurl|"
     r"sci|snc|gmbh|ag|kg|ug|ohg|mbh|ltd|limited|plc|llp|llc|inc|corp|co|bv|nv|oy|oyj|ab|aps|"
     r"srl|spa|sl|sp\s?z\s?o\s?o|kft|zrt|holding|group|groupe|international|invest|servis|"
-    r"system|systems|cz|sk|no|fr|de|eu|norge|france)\b")
+    r"system|systems|cz|sk|no|fr|de|eu|norge|france|nyrt|bt|kkt|rt|hu|magyarorszag|hungary|"
+    r"e\s?k|e\s?v|eg|gbr|deutschland|germany|slovensko|slovakia)\b")
 DIRECTORY_HOSTS = (
     "facebook", "linkedin", "wikipedia", "google", "youtube", "instagram", "twitter", "x.com",
     "justice.cz", "ares.gov", "firmy.cz", "mapy.cz", "kurzy.cz", "proff.no", "brreg.no",
@@ -71,11 +78,22 @@ DIRECTORY_HOSTS = (
     "podnikatel.cz", "infobel", "zivefirmy", "najisto", "obchodni-rejstrik", "seznam.cz",
     "hlidacstatu", "detail.cz", "imon.cz", "edb.cz", "merk.cz", "cylex", "zlatestranky",
     "firmyvdosahu", "expanzo",
+    # Slovak registry mirrors and directories
+    "finstat", "orsr.sk", "foaf.sk", "registeruz", "statistics.sk", "slovensko.sk", "firmy.sk",
+    "indexpodnikatela", "uzitocna", "profesia", "zoznam.sk", "zivefirmy.sk",
+    # Hungarian
+    "e-cegjegyzek", "ceginformacio", "opten", "nemzeticegtar", "ceginfo.hu", "cegtalalo",
+    "aranyoldalak", "arany-oldalak", "e-beszamolo", "bisnode", "profession.hu",
+    # German
+    "handelsregister", "unternehmensregister", "bundesanzeiger", "firmenwissen", "dasoertliche",
+    "gelbeseiten", "wlw.de", "implisense", "companyhouse", "moneyhouse", "firmeneintrag",
+    "creditreform", "11880", "kununu", "stepstone", "indeed", "werzuwem", "firmania",
 )
 COUNTRY_TLDS: dict[str, tuple[str, ...]] = {
     "CZ": ("cz", "com", "eu"), "SK": ("sk", "com", "eu"), "NO": ("no", "com"),
     "FR": ("fr", "com", "eu"), "DE": ("de", "com", "eu"), "AT": ("at", "com", "eu"),
-    "PL": ("pl", "com", "eu"), "GB": ("co.uk", "com", "uk"), "US": ("com",),
+    "PL": ("pl", "com", "eu"), "HU": ("hu", "com", "eu"), "GB": ("co.uk", "com", "uk"),
+    "US": ("com",),
 }
 
 
@@ -172,8 +190,27 @@ def name_tokens(name: str, min_len: int) -> list[str]:
     return [t for t in re.findall(r"[a-z0-9]+", fold(name.lower())) if len(t) >= min_len]
 
 
+UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue"})
+UMLAUT_FIRST = ("de", "at", "ch")  # German sites write Müller as mueller.de
+
+
 def candidate_domains(name: str, tlds: tuple[str, ...]) -> list[str]:
     """Likely domains from a company name. Deterministic, no third-party API."""
+    spellings = [name]
+    if name.translate(UMLAUTS) != name:  # Müller: muller AND mueller
+        german = name.translate(UMLAUTS)
+        spellings = [german, name] if tlds and tlds[0] in UMLAUT_FIRST else [name, german]
+    stems: list[str] = []
+    for spelling in spellings:
+        for stem in _stems(spelling):
+            if stem not in stems:
+                stems.append(stem)
+    # National domain first for EVERY name variant, then .com, then .eu: a Czech
+    # firm's own site is far more likely `xyz.cz` than `xyz.com` (often a namesake).
+    return [f"https://{s}.{tld}" for tld in tlds for s in stems]
+
+
+def _stems(name: str) -> list[str]:
     core = fold(name.lower()).replace(".", " ").replace(",", " ")
     core = NAME_NOISE.sub(" ", core)
     tokens = [t for t in re.findall(r"[a-z0-9]+", core) if len(t) >= 2]
@@ -184,9 +221,7 @@ def candidate_domains(name: str, tlds: tuple[str, ...]) -> list[str]:
     for stem in ("".join(tokens), "-".join(tokens), long_tokens[0], "".join(long_tokens[:2])):
         if stem and len(stem) >= 3 and stem not in stems:
             stems.append(stem)
-    # National domain first for EVERY name variant, then .com, then .eu: a Czech
-    # firm's own site is far more likely `xyz.cz` than `xyz.com` (often a namesake).
-    return [f"https://{s}.{tld}" for tld in tlds for s in stems]
+    return stems
 
 
 def distinctive_tokens(name: str) -> list[str]:

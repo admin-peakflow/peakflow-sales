@@ -30,6 +30,20 @@ class Argv(unittest.TestCase):
         self.assertEqual(argv, ["pull", "--out", "grizly.csv", "--region", "CZ-64,CZ-72",
                                 "--industry", "46190,46690", "--limit", "50"])
 
+    def test_pull_other_market(self) -> None:
+        argv = webui.build_argv(self.data, "pull", {"market": "sk", "regions": ["SK-BL"]})
+        self.assertEqual(argv, ["pull", "--out", "grizly.csv", "--market", "sk",
+                                "--region", "SK-BL"])
+        with self.assertRaises(webui.BadRequest):
+            webui.build_argv(self.data, "pull", {"market": "sk --force"})
+
+    def test_meta_lists_every_market(self) -> None:
+        m = webui.meta("peakflow")
+        self.assertEqual(m["default_market"], "cz")
+        self.assertIn("sk", m["markets"])
+        self.assertEqual(m["markets"]["sk"]["country"], "SK")
+        self.assertIn("SK-BL", m["markets"]["sk"]["regions"])
+
     def test_enrich(self) -> None:
         argv = webui.build_argv(self.data, "enrich", {"input": "run/chunk-01.csv", "limit": 5,
                                                       "model": "sonnet", "dry_run": True})

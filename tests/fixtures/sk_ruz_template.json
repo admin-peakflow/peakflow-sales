@@ -1,0 +1,860 @@
+{
+ "id": 699,
+ "tabulky": [
+  {
+   "nazov": {
+    "sk": "Strana aktív",
+    "en": "Assets"
+   },
+   "hlavicka": [
+    {
+     "text": {
+      "sk": "Označenie",
+      "en": "Designation"
+     },
+     "riadok": 1,
+     "stlpec": 1,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "STRANA AKTÍV",
+      "en": "ASSETS"
+     },
+     "riadok": 1,
+     "stlpec": 2,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Číslo riadku",
+      "en": "Line No."
+     },
+     "riadok": 1,
+     "stlpec": 3,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Bežné účtovné obdobie",
+      "en": "Current accounting period"
+     },
+     "riadok": 1,
+     "stlpec": 4,
+     "sirkaStlpca": 3,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Bezprostredne predchádzajúce účtovné obdobie",
+      "en": "Preceding accounting period"
+     },
+     "riadok": 1,
+     "stlpec": 7,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "a",
+      "en": "a"
+     },
+     "riadok": 2,
+     "stlpec": 1,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "b",
+      "en": "b"
+     },
+     "riadok": 2,
+     "stlpec": 2,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "c",
+      "en": "c"
+     },
+     "riadok": 2,
+     "stlpec": 3,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Brutto - časť 1",
+      "en": "Gross - Part 1"
+     },
+     "riadok": 2,
+     "stlpec": 4,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Korekcia - časť 2",
+      "en": "Correction-Part 2"
+     },
+     "riadok": 2,
+     "stlpec": 5,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Netto 2",
+      "en": "Net 2"
+     },
+     "riadok": 2,
+     "stlpec": 6,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Netto 3",
+      "en": "Net 3"
+     },
+     "riadok": 2,
+     "stlpec": 7,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    }
+   ],
+   "riadky": [],
+   "pocetStlpcov": 7,
+   "pocetDatovychStlpcov": 4
+  },
+  {
+   "nazov": {
+    "sk": "Strana pasív",
+    "en": "Liabilities and equity"
+   },
+   "hlavicka": [
+    {
+     "text": {
+      "sk": "Označenie",
+      "en": "Designation"
+     },
+     "riadok": 1,
+     "stlpec": 1,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "STRANA PASÍV",
+      "en": "LIABILITIES AND EQUITY"
+     },
+     "riadok": 1,
+     "stlpec": 2,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Číslo riadku",
+      "en": "Line No."
+     },
+     "riadok": 1,
+     "stlpec": 3,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Bežné účtovné obdobie",
+      "en": "Current accounting period"
+     },
+     "riadok": 1,
+     "stlpec": 4,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Bezprostredne predchádzajúce účtovné obdobie",
+      "en": "Preceding accounting period"
+     },
+     "riadok": 1,
+     "stlpec": 5,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "a",
+      "en": "a"
+     },
+     "riadok": 2,
+     "stlpec": 1,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "b",
+      "en": "b"
+     },
+     "riadok": 2,
+     "stlpec": 2,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "c",
+      "en": "c"
+     },
+     "riadok": 2,
+     "stlpec": 3,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "4",
+      "en": "4"
+     },
+     "riadok": 2,
+     "stlpec": 4,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "5",
+      "en": "5"
+     },
+     "riadok": 2,
+     "stlpec": 5,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    }
+   ],
+   "riadky": [],
+   "pocetStlpcov": 5,
+   "pocetDatovychStlpcov": 2
+  },
+  {
+   "nazov": {
+    "sk": "Výkaz ziskov a strát",
+    "en": "Income statement"
+   },
+   "hlavicka": [
+    {
+     "text": {
+      "sk": "Označenie",
+      "en": "Designation"
+     },
+     "riadok": 1,
+     "stlpec": 1,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 2
+    },
+    {
+     "text": {
+      "sk": "Text",
+      "en": "Text"
+     },
+     "riadok": 1,
+     "stlpec": 2,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 2
+    },
+    {
+     "text": {
+      "sk": "Číslo riadku",
+      "en": "Line No."
+     },
+     "riadok": 1,
+     "stlpec": 3,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 2
+    },
+    {
+     "text": {
+      "sk": "Skutočnosť",
+      "en": "Actual data"
+     },
+     "riadok": 1,
+     "stlpec": 4,
+     "sirkaStlpca": 2,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Bežné účtovné obdobie",
+      "en": "Current accounting period"
+     },
+     "riadok": 2,
+     "stlpec": 4,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Bezprostredne predchádzajúce účtovné obdobie",
+      "en": "Preceding accounting period"
+     },
+     "riadok": 2,
+     "stlpec": 5,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "a",
+      "en": "a"
+     },
+     "riadok": 3,
+     "stlpec": 1,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "b",
+      "en": "b"
+     },
+     "riadok": 3,
+     "stlpec": 2,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "c",
+      "en": "c"
+     },
+     "riadok": 3,
+     "stlpec": 3,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "1",
+      "en": "1"
+     },
+     "riadok": 3,
+     "stlpec": 4,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "2",
+      "en": "2"
+     },
+     "riadok": 3,
+     "stlpec": 5,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    }
+   ],
+   "riadky": [
+    {
+     "text": {
+      "sk": "Čistý obrat (časť účt. tr. 6 podľa zákona)",
+      "en": "Net turnover (part of account class 6 according to the Act)"
+     },
+     "oznacenie": "*",
+     "cisloRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Výnosy z hospodárskej činnosti spolu súčet (r. 03 až r. 09)",
+      "en": "Operating income - total (lines 03 to 09)"
+     },
+     "oznacenie": "**",
+     "cisloRiadku": 2
+    },
+    {
+     "text": {
+      "sk": "Tržby z predaja tovaru (604, 607)",
+      "en": "Revenue from the sale of merchandise (604, 607)"
+     },
+     "oznacenie": "I.",
+     "cisloRiadku": 3
+    },
+    {
+     "text": {
+      "sk": "Tržby z predaja vlastných výrobkov (601)",
+      "en": "Revenue from the sale of own products (601)"
+     },
+     "oznacenie": "II.",
+     "cisloRiadku": 4
+    },
+    {
+     "text": {
+      "sk": "Tržby z predaja služieb (602, 606)",
+      "en": "Revenue from the sale of services (602, 606)"
+     },
+     "oznacenie": "III.",
+     "cisloRiadku": 5
+    },
+    {
+     "text": {
+      "sk": "Zmeny stavu vnútroorganizačných zásob (+/-) (účtová skupina 61)",
+      "en": "Changes in internal inventory (+/-) (account group 61)"
+     },
+     "oznacenie": "IV.",
+     "cisloRiadku": 6
+    },
+    {
+     "text": {
+      "sk": "Aktivácia (účtová skupina 62)",
+      "en": "Own work capitalized (account group 62)"
+     },
+     "oznacenie": "V.",
+     "cisloRiadku": 7
+    },
+    {
+     "text": {
+      "sk": "Tržby z predaja dlhodobého nehmotného majetku, dlhodobého hmotného majetku a materiálu (641, 642)",
+      "en": "Revenue from the sale of non-current intangible assets, property, plant and equipment, and raw materials (641, 642)"
+     },
+     "oznacenie": "VI.",
+     "cisloRiadku": 8
+    },
+    {
+     "text": {
+      "sk": "Ostatné výnosy z hospodárskej činnosti (644, 645, 646, 648, 655, 657)",
+      "en": "Other operating income(644, 645, 646, 648, 655, 657)"
+     },
+     "oznacenie": "VII.",
+     "cisloRiadku": 9
+    },
+    {
+     "text": {
+      "sk": "Náklady na hospodársku činnosť spolu r. 11 + r. 12 + r. 13 + r.14 + r. 15 + r. 20 + r. 21 + r. 24 + r. 25 + r. 26",
+      "en": "Operating expenses - total line 11 + line 12 + line 13 + line 14 + line 15 + line 20 + line 21 + line 24 + line 25 + line 26"
+     },
+     "oznacenie": "**",
+     "cisloRiadku": 10
+    },
+    {
+     "text": {
+      "sk": "Náklady vynaložené na obstaranie predaného tovaru (504, 507)",
+      "en": "Cost of merchandise sold (504, 507)"
+     },
+     "oznacenie": "A.",
+     "cisloRiadku": 11
+    },
+    {
+     "text": {
+      "sk": "Spotreba materiálu, energie a ostatných neskladovateľných dodávok (501, 502, 503)",
+      "en": "Consumed raw materials, energy consumption, and consumption of other non-inventory supplies (501, 502, 503)"
+     },
+     "oznacenie": "B.",
+     "cisloRiadku": 12
+    },
+    {
+     "text": {
+      "sk": "Opravné položky k zásobám (+/-) (505)",
+      "en": "Value adjustments to inventory (+/-) (505)"
+     },
+     "oznacenie": "C",
+     "cisloRiadku": 13
+    },
+    {
+     "text": {
+      "sk": "Služby (účtová skupina 51)",
+      "en": "Services (account group 51)"
+     },
+     "oznacenie": "D.",
+     "cisloRiadku": 14
+    },
+    {
+     "text": {
+      "sk": "Osobné náklady (r. 16 až r. 19)",
+      "en": "Personnel expenses - total (lines 16 to 19)"
+     },
+     "oznacenie": "E.",
+     "cisloRiadku": 15
+    },
+    {
+     "text": {
+      "sk": "Mzdové náklady (521, 522)",
+      "en": "Wages and salaries (521, 522)"
+     },
+     "oznacenie": "E.1.",
+     "cisloRiadku": 16
+    },
+    {
+     "text": {
+      "sk": "Odmeny členom orgánov spoločnosti a družstva (523)",
+      "en": "Remuneration of board members of company or cooperative (523)"
+     },
+     "oznacenie": "2.",
+     "cisloRiadku": 17
+    },
+    {
+     "text": {
+      "sk": "Náklady na sociálne poistenie (524, 525, 526)",
+      "en": "Social security expenses (524, 525, 526)"
+     },
+     "oznacenie": "3.",
+     "cisloRiadku": 18
+    },
+    {
+     "text": {
+      "sk": "Sociálne náklady (527, 528)",
+      "en": "Social expenses (527, 528)"
+     },
+     "oznacenie": "4.",
+     "cisloRiadku": 19
+    },
+    {
+     "text": {
+      "sk": "Dane a poplatky (účtová skupina 53)",
+      "en": "Taxes and fees (account group 53)"
+     },
+     "oznacenie": "F.",
+     "cisloRiadku": 20
+    },
+    {
+     "text": {
+      "sk": "Odpisy a opravné položky k dlhodobému nehmotnému majetku a dlhodobému hmotnému majetku (r. 22 + r. 23)",
+      "en": "Amortization and value adjustments to non-current intangible assets and depreciation and value adjustments to property, plant and equipment (line 22 + line 23)"
+     },
+     "oznacenie": "G.",
+     "cisloRiadku": 21
+    },
+    {
+     "text": {
+      "sk": "Odpisy dlhodobého nehmotného majetku a dlhodobého hmotného majetku (551)",
+      "en": "Amortization of non-current intangible assets and depreciation of property, plant and equipment (551)"
+     },
+     "oznacenie": "G.1.",
+     "cisloRiadku": 22
+    },
+    {
+     "text": {
+      "sk": "Opravné položky k dlhodobému nehmotnému majetku a dlhodobému hmotnému majetku (+/-) (553)",
+      "en": "Value adjustments to non-current intangible assets and property, plant and equipment (+/-) (553)"
+     },
+     "oznacenie": "2.",
+     "cisloRiadku": 23
+    },
+    {
+     "text": {
+      "sk": "Zostatková cena predaného dlhodobého majetku a predaného materiálu (541, 542)",
+      "en": "Carrying value of non-current assets sold and raw materials sold (541, 542)"
+     },
+     "oznacenie": "H.",
+     "cisloRiadku": 24
+    },
+    {
+     "text": {
+      "sk": "Opravné položky k pohľadávkam (+/-) (547)",
+      "en": "Value adjustments to receivables (+/-) (547)"
+     },
+     "oznacenie": "I.",
+     "cisloRiadku": 25
+    },
+    {
+     "text": {
+      "sk": "Ostatné náklady na hospodársku činnosť (543, 544, 545, 546, 548, 549, 555, 557)",
+      "en": "Other operating expenses (543, 544, 545, 546, 548, 549, 555, 557)"
+     },
+     "oznacenie": "J.",
+     "cisloRiadku": 26
+    },
+    {
+     "text": {
+      "sk": "Výsledok hospodárenia z hospodárskej činnosti (+/-) (r. 02 - r. 10)",
+      "en": "Profit/loss from operations (+/-) (line 02 - line 10)"
+     },
+     "oznacenie": "***",
+     "cisloRiadku": 27
+    },
+    {
+     "text": {
+      "sk": "Pridaná hodnota (r. 03 + r. 04 + r. 05 + r. 06 + r. 07) - (r. 11 + r. 12 + r. 13 + r. 14)",
+      "en": "Added value (line 03 + line 04 + line 05 + line 06 + line 07 ) - (line 11 + line 12 + line 13 + line 14)"
+     },
+     "oznacenie": "*",
+     "cisloRiadku": 28
+    },
+    {
+     "text": {
+      "sk": "Výnosy z finančnej činnosti spolu r. 30 + r. 31 + r. 35 + r. 39 + r. 42 + r. 43 + r. 44",
+      "en": "Income from financial activities - total line 30 + line 31 + line 35 + line 39 + line 42 + line 43 + line 44"
+     },
+     "oznacenie": "**",
+     "cisloRiadku": 29
+    },
+    {
+     "text": {
+      "sk": "Tržby z predaja cenných papierov a podielov (661)",
+      "en": "Revenue from the sale of securities and shares (661)"
+     },
+     "oznacenie": "VIII.",
+     "cisloRiadku": 30
+    },
+    {
+     "text": {
+      "sk": "Výnosy z dlhodobého finančného majetku súčet (r. 32 až r. 34)",
+      "en": "Income from non-current financial assets (lines 32 to 34)"
+     },
+     "oznacenie": "IX.",
+     "cisloRiadku": 31
+    },
+    {
+     "text": {
+      "sk": "Výnosy z cenných papierov a podielov od prepojených účtovných jednotiek (665A)",
+      "en": "Income from securities and ownership interests in affiliated accounting entities (665A)"
+     },
+     "oznacenie": "IX.1.",
+     "cisloRiadku": 32
+    },
+    {
+     "text": {
+      "sk": "Výnosy z cenných papierov a podielov v podielovej účasti okrem výnosov prepojených účtovných jednotiek (665A)",
+      "en": "Income from securities and ownership interests within participating interest, except for income of affiliated accounting entities (665A )"
+     },
+     "oznacenie": "2.",
+     "cisloRiadku": 33
+    },
+    {
+     "text": {
+      "sk": "Ostatné výnosy z cenných papierov a podielov (665A)",
+      "en": "Other income from securities and ownership interests (665A)"
+     },
+     "oznacenie": "3.",
+     "cisloRiadku": 34
+    },
+    {
+     "text": {
+      "sk": "Výnosy z krátkodobého finančného majetku súčet (r. 36 až r. 38)",
+      "en": "Income from current financial assets - total (lines 36 to 38)"
+     },
+     "oznacenie": "X.",
+     "cisloRiadku": 35
+    },
+    {
+     "text": {
+      "sk": "Výnosy z krátkodobého finančného majetku od prepojených účtovných jednotiek (666A)",
+      "en": "Income from current financial assets in affiliated accounting entities (666A)"
+     },
+     "oznacenie": "X.1.",
+     "cisloRiadku": 36
+    },
+    {
+     "text": {
+      "sk": "Výnosy z krátkodobého finančného majetku v podielovej účasti okrem výnosov prepojených účtovných jednotiek (666A)",
+      "en": "Income from current financial assets within participating interest, except for income of affiliated accounting entities (666A)"
+     },
+     "oznacenie": "2.",
+     "cisloRiadku": 37
+    },
+    {
+     "text": {
+      "sk": "Ostatné výnosy z krátkodobého finančného majetku (666A)",
+      "en": "Other income from current financial assets (666A)"
+     },
+     "oznacenie": "3.",
+     "cisloRiadku": 38
+    },
+    {
+     "text": {
+      "sk": "Výnosové úroky (r. 40 + r. 41)",
+      "en": "Interest income (line 40 + line 41)"
+     },
+     "oznacenie": "XI.",
+     "cisloRiadku": 39
+    },
+    {
+     "text": {
+      "sk": "Výnosové úroky od prepojených účtovných jednotiek (662A)",
+      "en": "Interest income from affiliated accounting entities (662A)"
+     },
+     "oznacenie": "XI.1.",
+     "cisloRiadku": 40
+    },
+    {
+     "text": {
+      "sk": "Ostatné výnosové úroky (662A)",
+      "en": "Other interest income (662A)"
+     },
+     "oznacenie": "2.",
+     "cisloRiadku": 41
+    },
+    {
+     "text": {
+      "sk": "Kurzové zisky (663)",
+      "en": "Exchange rate gains (663)"
+     },
+     "oznacenie": "XII.",
+     "cisloRiadku": 42
+    },
+    {
+     "text": {
+      "sk": "Výnosy z precenenia cenných papierov a výnosy z derivátových operácií (664, 667)",
+      "en": "Gains on revaluation of securities and income from derivative transactions (664, 667)"
+     },
+     "oznacenie": "XIII.",
+     "cisloRiadku": 43
+    },
+    {
+     "text": {
+      "sk": "Ostatné výnosy z finančnej činnosti (668)",
+      "en": "Other income from financial activities (668)"
+     },
+     "oznacenie": "XIV.",
+     "cisloRiadku": 44
+    },
+    {
+     "text": {
+      "sk": "Náklady na finančnú činnosť spolu r. 46 + r. 47 + r. 48 + r. 49 + r. 52 + r. 53 + r. 54",
+      "en": "Expenses related to financial activities - total line 46 + line 47 + line 48 + line 49 + line 52 + line 53 + line 54"
+     },
+     "oznacenie": "**.",
+     "cisloRiadku": 45
+    },
+    {
+     "text": {
+      "sk": "Predané cenné papiere a podiely (561)",
+      "en": "Securities and shares sold (561)"
+     },
+     "oznacenie": "K.",
+     "cisloRiadku": 46
+    },
+    {
+     "text": {
+      "sk": "Náklady na krátkodobý finančný majetok (566)",
+      "en": "Expenses related to current financial assets (566)"
+     },
+     "oznacenie": "L.",
+     "cisloRiadku": 47
+    },
+    {
+     "text": {
+      "sk": "Opravné položky k finančnému majetku (+/-) (565)",
+      "en": "Value adjustments to financial assets (+/-) (565)"
+     },
+     "oznacenie": "M.",
+     "cisloRiadku": 48
+    },
+    {
+     "text": {
+      "sk": "Nákladové úroky (r. 50 + r. 51)",
+      "en": "Interest expense (line 50 + line 51)"
+     },
+     "oznacenie": "N.",
+     "cisloRiadku": 49
+    },
+    {
+     "text": {
+      "sk": "Nákladové úroky pre prepojené účtovné jednotky (562A)",
+      "en": "Interest expenses related to affiliated accounting entities (562A)"
+     },
+     "oznacenie": "N.1.",
+     "cisloRiadku": 50
+    },
+    {
+     "text": {
+      "sk": "Ostatné nákladové úroky (562A)",
+      "en": "Other interest expenses (562A)"
+     },
+     "oznacenie": "2.",
+     "cisloRiadku": 51
+    },
+    {
+     "text": {
+      "sk": "Kurzové straty (563)",
+      "en": "Exchange rate losses (563)"
+     },
+     "oznacenie": "O.",
+     "cisloRiadku": 52
+    },
+    {
+     "text": {
+      "sk": "Náklady na precenenie cenných papierov a náklady na derivátové operácie (564, 567)",
+      "en": "Loss on revaluation of securities and expenses related to derivative transactions (564, 567)"
+     },
+     "oznacenie": "P.",
+     "cisloRiadku": 53
+    },
+    {
+     "text": {
+      "sk": "Ostatné náklady na finančnú činnosť (568, 569)",
+      "en": "Other expenses related to financial activities (568, 569)"
+     },
+     "oznacenie": "Q.",
+     "cisloRiadku": 54
+    },
+    {
+     "text": {
+      "sk": "Výsledok hospodárenia z finančnej činnosti (+/-) (r. 29 - r. 45)",
+      "en": "Profit/loss from financial activities (+/-) (line 29 - line 45)"
+     },
+     "oznacenie": "***",
+     "cisloRiadku": 55
+    },
+    {
+     "text": {
+      "sk": "Výsledok hospodárenia za účtovné obdobie pred zdanením (+/-) (r. 27 + r. 55)",
+      "en": "Profit/loss for the accounting period before tax (+/-) (line 27 + line 55)"
+     },
+     "oznacenie": "****",
+     "cisloRiadku": 56
+    },
+    {
+     "text": {
+      "sk": "Daň z príjmov (r. 58 + r. 59)",
+      "en": "Income tax (line 58 + line 59)"
+     },
+     "oznacenie": "R.",
+     "cisloRiadku": 57
+    },
+    {
+     "text": {
+      "sk": "Daň z príjmov splatná (591, 595)",
+      "en": "Income tax - current (591, 595)"
+     },
+     "oznacenie": "R.1.",
+     "cisloRiadku": 58
+    },
+    {
+     "text": {
+      "sk": "Daň z príjmov odložená (+/-) (592)",
+      "en": "Income tax - deferred (+/-) (592)"
+     },
+     "oznacenie": "2.",
+     "cisloRiadku": 59
+    },
+    {
+     "text": {
+      "sk": "Prevod podielov na výsledku hospodárenia spoločníkom (+/- 596)",
+      "en": "Transfer of net profit/net loss shares to partners (+/-596)"
+     },
+     "oznacenie": "S.",
+     "cisloRiadku": 60
+    },
+    {
+     "text": {
+      "sk": "Výsledok hospodárenia za účtovné obdobie po zdanení (+/-) (r. 56 - r. 57 - r. 60)",
+      "en": "Profit/loss for the accounting period after tax (+/-) (line 56 - line 57 - line 60)"
+     },
+     "oznacenie": "****",
+     "cisloRiadku": 61
+    }
+   ],
+   "pocetStlpcov": 5,
+   "pocetDatovychStlpcov": 2
+  }
+ ],
+ "nazov": "Úč POD",
+ "platneOd": "2014-01-01",
+ "nariadenieMF": "MF/18009/2014-74"
+}

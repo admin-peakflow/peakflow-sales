@@ -163,6 +163,9 @@ def build_argv(data: Path, action: str, p: dict[str, Any]) -> list[str]:
         return ["selftest"]
     if action == "pull":
         argv = ["pull", "--out", _csv_out(p.get("out"), "grizly.csv")]
+        market = _text(p.get("market"), "trh", r"^[a-z0-9_-]{0,20}$", 20)
+        if market:
+            argv += ["--market", market]
         regions = [_text(r, "kraj", r"^[\w-]+$", 20) for r in p.get("regions") or []]
         if regions:
             argv += ["--region", ",".join(regions)]
@@ -255,20 +258,25 @@ def safe_path(data: Path, rel: str) -> Path:
 
 def meta(profile_name: str | None) -> dict[str, Any]:
     p = profiles.load(profile_name)
-    regions: dict[str, str] = {}
     market = p.market(None) if p.markets else None
-    if market:
+    markets: dict[str, dict[str, Any]] = {}
+    for key, m in p.markets.items():
         try:
-            regions = sources.get(market.source, "grizly-ui").regions()
+            src = sources.get(m.source, "grizly-ui")
+            info = {"country": src.country, "source": m.source, "scheme": src.industry_scheme,
+                    "regions": src.regions()}
         except Exception:
-            regions = {}
+            info = {"country": "", "source": m.source, "scheme": "", "regions": {}}
+        markets[key] = {**info, "default_codes": ",".join(m.industry_codes)}
+    regions: dict[str, str] = markets[market.key]["regions"] if market else {}
     try:
         token = llm.oauth_token()
         auth = {"ok": True, "text": f"OAuth token {token[:10]}…{token[-4:]}"}
     except RuntimeError as e:
         auth = {"ok": False, "text": str(e)}
     return {"profile": p.name, "regions": regions, "models": MODELS, "auth": auth,
-            "default_codes": ",".join(market.industry_codes) if market else ""}
+            "default_codes": ",".join(market.industry_codes) if market else "",
+            "markets": markets, "default_market": market.key if market else ""}
 
 
 # --------------------------------------------------------------------------- http

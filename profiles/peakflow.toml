@@ -38,6 +38,16 @@ industry_codes = [
   "28110", "28150", "28410", "28990",
 ]
 
+# Slovakia — same wave-1 sectors. RPO has SK NACE classes (4 digits) and the
+# adapter matches by prefix, so "46" is all wholesale. Revenue comes published
+# from RÚZ (EUR), converted to CZK for the thresholds below.
+[markets.sk]
+source = "sk-rpo"
+legal_form_classes = ["company"]      # s.r.o., a.s., j.s.a.
+regions = []
+language = "sk"                       # personalization in Slovak for Slovak firms
+industry_codes = ["46", "2229", "2561", "2562", "2571", "2599", "2811", "2815", "2841", "2899"]
+
 # ---------------------------------------------------------------- website signals
 # Extracted by the model, validated against page text. `quality = true` counts
 # toward enrich_quality. `column_cs` = legacy header.

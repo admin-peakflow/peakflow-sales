@@ -85,11 +85,13 @@
     </div>
 
     <form data-action="pull" class="on">
-      <p class="hint">Stáhne firmy z registru (ARES) podle oborů a krajů. Zdarma, bez Claude.</p>
-      <label>Kraje (nic = celá ČR)</label>
+      <p class="hint">Stáhne firmy z veřejného registru zvolené země podle oborů a krajů. Zdarma, bez Claude.</p>
+      <label>Země / trh z profilu<select name="market" id="market"></select></label>
+      <p class="hint" id="marketinfo"></p>
+      <label>Kraje / regiony (nic = celá země)</label>
       <div class="regions" id="regions"></div>
-      <label>Obory CZ-NACE, oddělené čárkou (prázdné = podle profilu)
-        <input name="industry" placeholder="např. 46190,46690"></label>
+      <label><span id="schemelabel">Obory</span>, oddělené čárkou (prázdné = podle profilu)
+        <input name="industry" id="industry" placeholder="např. 46190,46690"></label>
       <div class="row">
         <label>Max. počet firem (0 = vše)<input name="limit" type="number" min="0" value="100"></label>
         <label>Uložit do<input name="out" value="grizly.csv"></label>
@@ -299,8 +301,20 @@ async function init() {
     $("#profile").textContent = "profil " + m.profile;
     $("#auth").textContent = "Claude: " + m.auth.text;
     $("#auth").className = "badge " + (m.auth.ok ? "ok" : "bad");
-    $("#regions").innerHTML = Object.entries(m.regions).sort((a, b) => a[1].localeCompare(b[1], "cs"))
-      .map(([iso, name]) => `<label class="check"><input type="checkbox" value="${esc(iso)}"> ${esc(name)}</label>`).join("");
+    const markets = m.markets || {};
+    $("#market").innerHTML = Object.entries(markets)
+      .map(([k, x]) => `<option value="${esc(k)}">${esc(x.country || k)} · ${esc(k)} (${esc(x.source)})</option>`).join("");
+    $("#market").value = m.default_market || "";
+    const showMarket = () => {
+      const x = markets[$("#market").value] || { regions: m.regions, default_codes: m.default_codes, scheme: "", source: "" };
+      $("#regions").innerHTML = Object.entries(x.regions || {}).sort((a, b) => a[1].localeCompare(b[1], "cs"))
+        .map(([iso, name]) => `<label class="check"><input type="checkbox" value="${esc(iso)}"> ${esc(name)}</label>`).join("");
+      $("#schemelabel").textContent = "Obory " + (x.scheme || "");
+      $("#industry").placeholder = "profil: " + (x.default_codes || "").slice(0, 60) + ((x.default_codes || "").length > 60 ? "…" : "");
+      $("#marketinfo").textContent = x.source ? `Registr: ${x.source}` : "";
+    };
+    $("#market").onchange = showMarket;
+    showMarket();
   } catch (e) { $("#profile").textContent = e.message; }
   await refresh();
 }

@@ -1,0 +1,575 @@
+{
+ "id": 687,
+ "tabulky": [
+  {
+   "nazov": {
+    "sk": "Strana aktív"
+   },
+   "hlavicka": [
+    {
+     "text": {
+      "sk": "Označenie"
+     },
+     "riadok": 1,
+     "stlpec": 1,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "STRANA AKTÍV"
+     },
+     "riadok": 1,
+     "stlpec": 2,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Číslo riadku"
+     },
+     "riadok": 1,
+     "stlpec": 3,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Bežné účtovné obdobie"
+     },
+     "riadok": 1,
+     "stlpec": 4,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Bezprostredne predchádzajúce účtovné obdobie"
+     },
+     "riadok": 1,
+     "stlpec": 5,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "a"
+     },
+     "riadok": 2,
+     "stlpec": 1,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "b"
+     },
+     "riadok": 2,
+     "stlpec": 2,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "c"
+     },
+     "riadok": 2,
+     "stlpec": 3,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Netto 1"
+     },
+     "riadok": 2,
+     "stlpec": 4,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Netto 2"
+     },
+     "riadok": 2,
+     "stlpec": 5,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    }
+   ],
+   "riadky": [],
+   "pocetStlpcov": 5,
+   "pocetDatovychStlpcov": 2
+  },
+  {
+   "nazov": {
+    "sk": "Strana pasív"
+   },
+   "hlavicka": [
+    {
+     "text": {
+      "sk": "Označenie"
+     },
+     "riadok": 1,
+     "stlpec": 1,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "STRANA PASÍV"
+     },
+     "riadok": 1,
+     "stlpec": 2,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Číslo riadku"
+     },
+     "riadok": 1,
+     "stlpec": 3,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Bežné účtovné obdobie"
+     },
+     "riadok": 1,
+     "stlpec": 4,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Bezprostredne predchádzajúce účtovné obdobie"
+     },
+     "riadok": 1,
+     "stlpec": 5,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "a"
+     },
+     "riadok": 2,
+     "stlpec": 1,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "b"
+     },
+     "riadok": 2,
+     "stlpec": 2,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "c"
+     },
+     "riadok": 2,
+     "stlpec": 3,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "3"
+     },
+     "riadok": 2,
+     "stlpec": 4,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "4"
+     },
+     "riadok": 2,
+     "stlpec": 5,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    }
+   ],
+   "riadky": [],
+   "pocetStlpcov": 5,
+   "pocetDatovychStlpcov": 2
+  },
+  {
+   "nazov": {
+    "sk": "Výkaz ziskov a strát"
+   },
+   "hlavicka": [
+    {
+     "text": {
+      "sk": "Označenie"
+     },
+     "riadok": 1,
+     "stlpec": 1,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Text"
+     },
+     "riadok": 1,
+     "stlpec": 2,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Číslo riadku"
+     },
+     "riadok": 1,
+     "stlpec": 3,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Bežné účtovné obdobie"
+     },
+     "riadok": 1,
+     "stlpec": 4,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Bezprostredne predchádzajúce účtovné obdobie"
+     },
+     "riadok": 1,
+     "stlpec": 5,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "a"
+     },
+     "riadok": 2,
+     "stlpec": 1,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "b"
+     },
+     "riadok": 2,
+     "stlpec": 2,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "c"
+     },
+     "riadok": 2,
+     "stlpec": 3,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "1"
+     },
+     "riadok": 2,
+     "stlpec": 4,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "2"
+     },
+     "riadok": 2,
+     "stlpec": 5,
+     "sirkaStlpca": 1,
+     "vyskaRiadku": 1
+    }
+   ],
+   "riadky": [
+    {
+     "text": {
+      "sk": "Výnosy z hospodárskej činnosti spolu súčet (r. 02 až r. 07)"
+     },
+     "oznacenie": "*",
+     "cisloRiadku": 1
+    },
+    {
+     "text": {
+      "sk": "Tržby z predaja tovaru (604, 607)"
+     },
+     "oznacenie": "I.",
+     "cisloRiadku": 2
+    },
+    {
+     "text": {
+      "sk": "Tržby z predaja vlastných výrobkov a služieb (601, 602, 606)"
+     },
+     "oznacenie": "II.",
+     "cisloRiadku": 3
+    },
+    {
+     "text": {
+      "sk": "Zmena stavu vnútroorganizačných zásob (+/-) (účtová skupina 61)"
+     },
+     "oznacenie": "III.",
+     "cisloRiadku": 4
+    },
+    {
+     "text": {
+      "sk": "Aktivácia (účtová skupina 62)"
+     },
+     "oznacenie": "IV.",
+     "cisloRiadku": 5
+    },
+    {
+     "text": {
+      "sk": "Tržby z predaja dlhodobého nehmotného majetku, dlhodobého hmotného majetku a materiálu (641, 642)"
+     },
+     "oznacenie": "V.",
+     "cisloRiadku": 6
+    },
+    {
+     "text": {
+      "sk": "Ostatné výnosy z hospodárskej činnosti (644, 645, 646, 648, 655, 657)"
+     },
+     "oznacenie": "VI.",
+     "cisloRiadku": 7
+    },
+    {
+     "text": {
+      "sk": "Náklady na hospodársku činnosť spolu súčet (r. 09 až r. 17)"
+     },
+     "oznacenie": "*",
+     "cisloRiadku": 8
+    },
+    {
+     "text": {
+      "sk": "Náklady vynaložené na obstaranie predaného tovaru (504, (+/- ) 505A, 507)"
+     },
+     "oznacenie": "A.",
+     "cisloRiadku": 9
+    },
+    {
+     "text": {
+      "sk": "Spotreba materiálu, energie a ostatných neskladovateľných dodávok (501, 502, 503, (+/-) 505A)"
+     },
+     "oznacenie": "B.",
+     "cisloRiadku": 10
+    },
+    {
+     "text": {
+      "sk": "Služby (účtová skupina 51)"
+     },
+     "oznacenie": "C.",
+     "cisloRiadku": 11
+    },
+    {
+     "text": {
+      "sk": "Osobné náklady (účtová skupina 52)"
+     },
+     "oznacenie": "D.",
+     "cisloRiadku": 12
+    },
+    {
+     "text": {
+      "sk": "Dane a poplatky (účtová skupina 53)"
+     },
+     "oznacenie": "E.",
+     "cisloRiadku": 13
+    },
+    {
+     "text": {
+      "sk": "Odpisy a opravné položky k dlhodobému nehmotnému majetku a dlhodobému hmotnému majetku (551, (+/-) 553)"
+     },
+     "oznacenie": "F.",
+     "cisloRiadku": 14
+    },
+    {
+     "text": {
+      "sk": "Zostatková cena predaného dlhodobého majetku a predaného materiálu (541, 542)"
+     },
+     "oznacenie": "G.",
+     "cisloRiadku": 15
+    },
+    {
+     "text": {
+      "sk": "Opravné položky k pohľadávkam (+/- 547)"
+     },
+     "oznacenie": "H.",
+     "cisloRiadku": 16
+    },
+    {
+     "text": {
+      "sk": "Ostatné náklady na hospodársku činnosť (543, 544, 545, 546, 548, 549, 555, 557)"
+     },
+     "oznacenie": "I.",
+     "cisloRiadku": 17
+    },
+    {
+     "text": {
+      "sk": "Výsledok hospodárenia z hospodárskej činnosti (+/-) (r. 01 - r. 08)"
+     },
+     "oznacenie": "**",
+     "cisloRiadku": 18
+    },
+    {
+     "text": {
+      "sk": "Pridaná hodnota (r. 02 - r. 09) + (r. 03 + r. 04 + r. 05) - (r. 10 + r. 11)"
+     },
+     "oznacenie": "*",
+     "cisloRiadku": 19
+    },
+    {
+     "text": {
+      "sk": "Výnosy z finančnej činnosti spolu súčet (r. 21 až r. 26)"
+     },
+     "oznacenie": "*",
+     "cisloRiadku": 20
+    },
+    {
+     "text": {
+      "sk": "Tržby z predaja cenných papierov a podielov (661)"
+     },
+     "oznacenie": "VII.",
+     "cisloRiadku": 21
+    },
+    {
+     "text": {
+      "sk": "Výnosy z dlhodobého finančného majetku (665)"
+     },
+     "oznacenie": "VIII.",
+     "cisloRiadku": 22
+    },
+    {
+     "text": {
+      "sk": "Výnosy z krátkodobého finančného majetku (666)"
+     },
+     "oznacenie": "IX.",
+     "cisloRiadku": 23
+    },
+    {
+     "text": {
+      "sk": "Výnosové úroky (662)"
+     },
+     "oznacenie": "X.",
+     "cisloRiadku": 24
+    },
+    {
+     "text": {
+      "sk": "Kurzové zisky (663)"
+     },
+     "oznacenie": "XI.",
+     "cisloRiadku": 25
+    },
+    {
+     "text": {
+      "sk": "Ostatné výnosy z finančnej činnosti (668)"
+     },
+     "oznacenie": "XII.",
+     "cisloRiadku": 26
+    },
+    {
+     "text": {
+      "sk": "Náklady na finančnú činnosť spolu súčet (r. 28 až r. 33)"
+     },
+     "oznacenie": "*",
+     "cisloRiadku": 27
+    },
+    {
+     "text": {
+      "sk": "Predané cenné papiere a podiely (561)"
+     },
+     "oznacenie": "J.",
+     "cisloRiadku": 28
+    },
+    {
+     "text": {
+      "sk": "Náklady na krátkodobý finančný majetok (566)"
+     },
+     "oznacenie": "K.",
+     "cisloRiadku": 29
+    },
+    {
+     "text": {
+      "sk": "Opravné položky k finančnému majetku (+/-) (565)"
+     },
+     "oznacenie": "L.",
+     "cisloRiadku": 30
+    },
+    {
+     "text": {
+      "sk": "Nákladové úroky (562)"
+     },
+     "oznacenie": "M.",
+     "cisloRiadku": 31
+    },
+    {
+     "text": {
+      "sk": "Kurzové straty (563)"
+     },
+     "oznacenie": "N.",
+     "cisloRiadku": 32
+    },
+    {
+     "text": {
+      "sk": "Ostatné náklady na finančnú činnosť (568, 569)"
+     },
+     "oznacenie": "O.",
+     "cisloRiadku": 33
+    },
+    {
+     "text": {
+      "sk": "Výsledok hospodárenia z finančnej činnosti (+/-) (r. 20 - r. 27)"
+     },
+     "oznacenie": "**",
+     "cisloRiadku": 34
+    },
+    {
+     "text": {
+      "sk": "Výsledok hospodárenia za účtovné obdobie pred zdanením (+/-) (r. 18 + r. 34)"
+     },
+     "oznacenie": "**",
+     "cisloRiadku": 35
+    },
+    {
+     "text": {
+      "sk": "Daň z príjmov (591, 595)"
+     },
+     "oznacenie": "P.",
+     "cisloRiadku": 36
+    },
+    {
+     "text": {
+      "sk": "Prevod podielov na výsledku hospodárenia spoločníkom (+/-) (596)"
+     },
+     "oznacenie": "Q.",
+     "cisloRiadku": 37
+    },
+    {
+     "text": {
+      "sk": "Výsledok hospodárenia za účtovné obdobie po zdanení (+/-) (r. 35 - r. 36 - r. 37)"
+     },
+     "oznacenie": "***",
+     "cisloRiadku": 38
+    }
+   ],
+   "pocetStlpcov": 5,
+   "pocetDatovychStlpcov": 2
+  }
+ ],
+ "nazov": "Úč MUJ",
+ "platneOd": "2014-01-01",
+ "nariadenieMF": "MF/18008/2014"
+}
