@@ -169,7 +169,8 @@ def build_argv(data: Path, action: str, p: dict[str, Any]) -> list[str]:
         regions = [_text(r, "kraj", r"^[\w-]+$", 20) for r in p.get("regions") or []]
         if regions:
             argv += ["--region", ",".join(regions)]
-        industry = _text(p.get("industry"), "obory", r"^[\d., ]*$", 2000)
+        # digits for NACE-style codes; letters and * for name keywords (de-gleif)
+        industry = _text(p.get("industry"), "obory", r"^(?!-)[\w.,* -]*$", 2000)
         if industry:
             argv += ["--industry", industry.replace(" ", "")]
         limit = _int(p.get("limit"), 0, 100_000, "počet firem")
@@ -202,6 +203,8 @@ def build_argv(data: Path, action: str, p: dict[str, Any]) -> list[str]:
         country = _text(p.get("country"), "země", r"^[A-Za-z]{0,2}$", 2).upper()
         if country:
             argv += ["--country", country]
+        if p.get("details"):
+            argv.append("--details")
         for line in str(p.get("maps") or "").splitlines():
             if line.strip():
                 argv += ["--map", _text(line, "mapování", r"^[\w]+=[^=\n]+$", 120)]

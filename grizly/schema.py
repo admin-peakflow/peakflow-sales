@@ -45,6 +45,10 @@ TAG_DO_NOT_CONTACT = "DO_NOT_CONTACT"
 # too (tag INSOLVENT) and never enriched: nobody buys automation from an insolvency.
 FLAG_INSOLVENCY = "insolvency"
 TAG_INSOLVENT = "INSOLVENT"
+# `liquidation`: voluntary winding-up or strike-off in progress (HU végelszámolás,
+# kényszertörlés). Always excluded (tag LIQUIDATION) and never enriched either.
+FLAG_LIQUIDATION = "liquidation"
+TAG_LIQUIDATION = "LIQUIDATION"
 
 ESTIMATE_FLAG = "estimate"
 

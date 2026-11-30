@@ -17,9 +17,15 @@ from typing import Any
 from grizly import VERSION, csvio, llm, rules, sources, verify, web
 from grizly.fx import FX
 from grizly.profile import Profile
-from grizly.schema import CONTACT_COLUMNS, FLAG_INSOLVENCY, company_columns, key
+from grizly.schema import (
+    CONTACT_COLUMNS,
+    FLAG_INSOLVENCY,
+    FLAG_LIQUIDATION,
+    company_columns,
+    key,
+)
 from grizly.sources.base import Query, Source
-from grizly.util import fold
+from grizly.util import fold, split_cell
 from grizly.validate import sanity_contacts, validate
 
 Log = Callable[[str], None]
@@ -111,11 +117,13 @@ def pull(ctx: Context, source: Source, query: Query, *, details: bool, out: Path
 # --------------------------------------------------------------------------- import
 
 def import_csv(ctx: Context, src: Path, out: Path, mapping: dict[str, str],
-               country: str | None) -> int:
+               country: str | None, *, details: bool = False) -> int:
     """Any CSV (export from a CRM, a list from a trade fair…) -> canonical CSV.
 
     `mapping` is {canonical column: header in the source file}. Rows without an
     id get a stable one from the website domain or the name, prefixed `x-`.
+    `details` asks the country's registry adapter for its per-company data
+    (e.g. HU: VIES + GLEIF, SK: RÚZ) and fills only columns the file left empty.
     """
     raw_rows, header = csvio.read_raw(src)
     missing = [h for h in mapping.values() if h not in header]
@@ -143,11 +151,35 @@ def import_csv(ctx: Context, src: Path, out: Path, mapping: dict[str, str],
             row["company_id"] = synthetic_id(row)
         row["source"] = row.get("source") or f"import:{src.name}"
         ctx.normalize(row)
-        out_rows.append(ctx.finish(row))
+        out_rows.append(row)
+    if details:
+        fill_details(ctx, out_rows)
+    out_rows = [ctx.finish(r) for r in out_rows]
     csvio.write_rows(out, out_rows, ctx.columns(), ctx.profile)
     _report_fx(ctx)
     ctx.log(f"{len(out_rows)} companies -> {out}")
     return 0
+
+
+def fill_details(ctx: Context, rows: list[dict[str, str]]) -> None:
+    """Registry details for imported rows with a real registry id; never overwrites."""
+    todo = [r for r in rows if r.get("company_id") and not r["company_id"].startswith("x-")]
+    adapters: dict[str, Source | None] = {}
+    done = 0
+    for r in todo:
+        c = str(r.get("country") or "").upper()
+        if c not in adapters:
+            adapters[c] = sources.for_country(c, ctx.user_agent)
+        adapter = adapters[c]
+        if not adapter or not adapter.has_details:
+            continue
+        for k, v in adapter.details(r).items():
+            if v and not r.get(k):
+                r[k] = v
+        done += 1
+        if done % 10 == 0:
+            ctx.log(f"  details {done}/{len(todo)}")
+    ctx.log(f"Registry details for {done} of {len(rows)} imported companies.")
 
 
 def synthetic_id(row: dict[str, str]) -> str:
@@ -397,9 +429,10 @@ def enrich(ctx: Context, src: Path, out: Path, opt: EnrichOptions, limit: int) -
             ctx.log(f"Resuming: {len(done)} companies already enriched.")
 
     todo = [r for r in rows if r.get("company_id") and key(r) not in done]
-    solvent = [r for r in todo if FLAG_INSOLVENCY not in str(r.get("registry_flags") or "")]
+    solvent = [r for r in todo if not {FLAG_INSOLVENCY, FLAG_LIQUIDATION}
+               & set(split_cell(r.get("registry_flags")))]
     if len(solvent) < len(todo):
-        ctx.log(f"Skipping {len(todo) - len(solvent)} companies in insolvency.")
+        ctx.log(f"Skipping {len(todo) - len(solvent)} companies in insolvency or liquidation.")
         todo = solvent
     if limit:
         todo = todo[:limit]

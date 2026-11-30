@@ -1,0 +1,223 @@
+{
+ "telekom": {
+  "meta": {
+   "goldenCopy": {
+    "publishDate": "2026-11-30T08:00:00Z"
+   },
+   "pagination": {
+    "currentPage": 1,
+    "perPage": 15,
+    "from": 1,
+    "to": 1,
+    "total": 1,
+    "lastPage": 1
+   }
+  },
+  "data": [
+   {
+    "type": "lei-records",
+    "id": "529900CA1YDA41X76751",
+    "attributes": {
+     "lei": "529900CA1YDA41X76751",
+     "entity": {
+      "legalName": {
+       "name": "Magyar Telekom Távközlési Nyilvánosan Működő Részvénytársaság",
+       "language": "hu"
+      },
+      "legalAddress": {
+       "language": "hu",
+       "addressLines": [
+        "Könyves Kálmán körút 36."
+       ],
+       "addressNumber": null,
+       "addressNumberWithinBuilding": null,
+       "mailRouting": null,
+       "city": "Budapest",
+       "region": "HU-BU",
+       "country": "HU",
+       "postalCode": "1097"
+      },
+      "headquartersAddress": {
+       "language": "hu",
+       "addressLines": [
+        "Könyves Kálmán körút 36."
+       ],
+       "addressNumber": null,
+       "addressNumberWithinBuilding": null,
+       "mailRouting": null,
+       "city": "Budapest",
+       "region": "HU-BU",
+       "country": "HU",
+       "postalCode": "1097"
+      },
+      "registeredAt": {
+       "id": "RA000391",
+       "other": null
+      },
+      "registeredAs": "01-10-041928",
+      "jurisdiction": "HU",
+      "category": "GENERAL",
+      "legalForm": {
+       "id": "EO9F",
+       "other": null
+      },
+      "status": "ACTIVE",
+      "creationDate": "1992-10-20T23:00:00Z"
+     },
+     "registration": {
+      "status": "ISSUED",
+      "initialRegistrationDate": "2013-09-02T09:25:09Z",
+      "lastUpdateDate": "2026-07-20T13:53:38Z"
+     }
+    }
+   }
+  ]
+ },
+ "debrecen": {
+  "meta": {
+   "goldenCopy": {
+    "publishDate": "2026-11-30T08:00:00Z"
+   },
+   "pagination": {
+    "currentPage": 1,
+    "perPage": 15,
+    "from": 1,
+    "to": 2,
+    "total": 2,
+    "lastPage": 1
+   }
+  },
+  "data": [
+   {
+    "type": "lei-records",
+    "id": "529900YJPPRQBXM5AR19",
+    "attributes": {
+     "lei": "529900YJPPRQBXM5AR19",
+     "entity": {
+      "legalName": {
+       "name": "Pharma Print Korlátolt Felelősségű Társaság",
+       "language": "hu"
+      },
+      "legalAddress": {
+       "language": "hu",
+       "addressLines": [
+        "Richter Gedeon utca 7."
+       ],
+       "addressNumber": null,
+       "addressNumberWithinBuilding": null,
+       "mailRouting": null,
+       "city": "Debrecen",
+       "region": "HU-DE",
+       "country": "HU",
+       "postalCode": "4031"
+      },
+      "headquartersAddress": {
+       "language": "hu",
+       "addressLines": [
+        "Richter Gedeon utca 7."
+       ],
+       "addressNumber": null,
+       "addressNumberWithinBuilding": null,
+       "mailRouting": null,
+       "city": "Debrecen",
+       "region": "HU-DE",
+       "country": "HU",
+       "postalCode": "4031"
+      },
+      "registeredAt": {
+       "id": "RA000391",
+       "other": null
+      },
+      "registeredAs": "09-09-003215",
+      "jurisdiction": "HU",
+      "category": "GENERAL",
+      "legalForm": {
+       "id": "P9F2",
+       "other": null
+      },
+      "status": "ACTIVE",
+      "creationDate": "1995-05-03T00:00:00Z"
+     },
+     "registration": {
+      "status": "ISSUED",
+      "initialRegistrationDate": "2014-02-12T13:40:51Z",
+      "lastUpdateDate": "2026-05-05T08:42:47Z"
+     }
+    }
+   },
+   {
+    "type": "lei-records",
+    "id": "5493008HSTRLBUNRJ474",
+    "attributes": {
+     "lei": "5493008HSTRLBUNRJ474",
+     "entity": {
+      "legalName": {
+       "name": "KISTELEKI M + M SAJTGYÁRTÓ KORLÁTOLT FELELŐSSÉGŰ TÁRSASÁG",
+       "language": "hu"
+      },
+      "legalAddress": {
+       "language": "hu",
+       "addressLines": [
+        "Vaspálya utca 2."
+       ],
+       "addressNumber": null,
+       "addressNumberWithinBuilding": null,
+       "mailRouting": null,
+       "city": "KISTELEK",
+       "region": "HU-CS",
+       "country": "HU",
+       "postalCode": "6760"
+      },
+      "headquartersAddress": {
+       "language": "hu",
+       "addressLines": [
+        "Vaspálya utca 2."
+       ],
+       "addressNumber": null,
+       "addressNumberWithinBuilding": null,
+       "mailRouting": null,
+       "city": "KISTELEK",
+       "region": "HU-CS",
+       "country": "HU",
+       "postalCode": "6760"
+      },
+      "registeredAt": {
+       "id": "RA000391",
+       "other": null
+      },
+      "registeredAs": "06-09-003215",
+      "jurisdiction": "HU",
+      "category": "GENERAL",
+      "legalForm": {
+       "id": "P9F2",
+       "other": null
+      },
+      "status": "ACTIVE",
+      "creationDate": "1996-02-20T00:00:00Z"
+     },
+     "registration": {
+      "status": "ISSUED",
+      "initialRegistrationDate": "2014-04-09T01:51:00Z",
+      "lastUpdateDate": "2026-05-19T12:22:55Z"
+     }
+    }
+   }
+  ]
+ },
+ "none": {
+  "meta": {
+   "goldenCopy": {
+    "publishDate": "2026-11-30T08:00:00Z"
+   },
+   "pagination": {
+    "currentPage": 1,
+    "perPage": 15,
+    "from": null,
+    "to": null,
+    "total": 0,
+    "lastPage": 1
+   }
+  },
+  "data": []
+ }
+}

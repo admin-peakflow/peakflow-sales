@@ -37,6 +37,14 @@ class Argv(unittest.TestCase):
         with self.assertRaises(webui.BadRequest):
             webui.build_argv(self.data, "pull", {"market": "sk --force"})
 
+    def test_pull_keywords_and_import_details(self) -> None:
+        argv = webui.build_argv(self.data, "pull", {"market": "de",
+                                                    "industry": "Maschinenbau,Großhandel*"})
+        self.assertEqual(argv[-2:], ["--industry", "Maschinenbau,Großhandel*"])
+        argv = webui.build_argv(self.data, "import", {"input": "grizly.csv", "output": "hu.csv",
+                                                      "country": "hu", "details": True})
+        self.assertIn("--details", argv)
+
     def test_meta_lists_every_market(self) -> None:
         m = webui.meta("peakflow")
         self.assertEqual(m["default_market"], "cz")
@@ -57,6 +65,7 @@ class Argv(unittest.TestCase):
                ("pull", {"out": "../x.csv"}),
                ("pull", {"industry": "46190; rm -rf /"}),
                ("pull", {"regions": ["CZ-64 --force"]}),
+               ("pull", {"industry": "--force"}),
                ("enrich", {"input": "grizly.csv", "workers": 99}),
                ("shell", {})]
         for action, params in bad:

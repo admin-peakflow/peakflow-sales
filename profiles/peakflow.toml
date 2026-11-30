@@ -48,6 +48,30 @@ regions = []
 language = "sk"                       # personalization in Slovak for Slovak firms
 industry_codes = ["46", "2229", "2561", "2562", "2571", "2599", "2811", "2815", "2841", "2899"]
 
+# Germany — GLEIF LEI register (free). There are NO industry codes for German
+# companies in any free source, so `industry_codes` are German NAME keywords
+# (whole word, `*` = prefix, umlauts as written). Only LEI holders (~244 k active,
+# skewed to larger firms). No employees or revenue: see the note under [rules].
+[markets.de]
+source = "de-gleif"
+legal_form_classes = ["company", "partnership"]   # GmbH, AG, UG + KG / GmbH & Co. KG
+regions = []
+language = "de"
+industry_codes = ["Großhandel*", "Großhandels*", "Handel", "Handels*", "Vertrieb", "Vertriebs*",
+                  "Maschinenbau", "Sondermaschinenbau", "Metallbau", "Metall*", "Stahlbau",
+                  "Kunststoff*", "Kunststofftechnik", "Werkzeugbau", "Blechbearbeitung"]
+
+# Hungary — no free registry can LIST companies (all behind CAPTCHA). Bring a
+# list (adószám per row) and run:
+#   grizly.py import --in list.csv --country HU --map company_id=Adószám --map name=Név --details
+# VIES + GLEIF then fill county, legal form, founding date and liquidation flags.
+[markets.hu]
+source = "hu-vies"
+legal_form_classes = ["company"]
+regions = []
+language = "hu"
+industry_codes = []
+
 # ---------------------------------------------------------------- website signals
 # Extracted by the model, validated against page text. `quality = true` counts
 # toward enrich_quality. `column_cs` = legacy header.
@@ -115,6 +139,26 @@ value = 4_000_000                                            # manufacturing
 country = "CZ"
 currency = "CZK"
 value = 2_500_000                                            # everything else
+
+# Slovakia: same CZK figures as CZ (assumption, not measured). Used only when RÚZ
+# has no published statement but does give an employee band. DE and HU have no
+# employee data in any free registry, so no estimate is possible there.
+[[estimate.revenue_per_employee]]
+country = "SK"
+currency = "CZK"
+industry_prefixes = ["46"]
+value = 12_000_000
+
+[[estimate.revenue_per_employee]]
+country = "SK"
+currency = "CZK"
+industry_prefixes = ["22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33"]
+value = 4_000_000
+
+[[estimate.revenue_per_employee]]
+country = "SK"
+currency = "CZK"
+value = 2_500_000
 
 [fx]
 source = "ecb"           # only used if a company reports revenue in another currency

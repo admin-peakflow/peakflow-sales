@@ -18,7 +18,8 @@ grizly/
   llm.py               schema + instruction from profile, lean `claude -p`
   validate.py          quote and contact checks against page text
   fx.py                ECB rates for thresholds
-  sources/             one module per registry (cz_ares, no_brreg, fr_sirene)
+  sources/             one module per registry (cz_ares, no_brreg, fr_sirene, sk_rpo,
+                       de_gleif, hu_vies)
 profiles/              peakflow.toml (default), example.toml
 tests/                 offline, fixtures from live APIs, legacy_v1_grizly.py = 1.x oracle
 gate.py                compile + ruff + mypy --strict + tests + profiles
@@ -37,7 +38,8 @@ gate.py                compile + ruff + mypy --strict + tests + profiles
    Phones and e-mails must be on the pages.
 4. **`enrich_error` ≠ `enrich_warnings`.** Failure vs. reservation.
 5. **`--dry-run` never sets `enrich_quality`.**
-6. **`marketing_opt_out` → `DO_NOT_CONTACT`, always excluded**, whatever the profile says.
+6. **`marketing_opt_out` → `DO_NOT_CONTACT`, `insolvency` → `INSOLVENT`,
+   `liquidation` → `LIQUIDATION`: always excluded**, whatever the profile says.
 7. **`claude -p` runs lean** (`llm.call_claude`): system prompt replaced, no
    tools, MCP, skills, settings, CLAUDE.md, session. Removing a flag multiplies
    the cost per company (measured 40 700 vs 1 200 tokens of overhead).

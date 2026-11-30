@@ -44,6 +44,7 @@ class Source(ABC):
     id_label: ClassVar[str]         # what the national id is called (IČO, SIREN…)
     needs_key: ClassVar[str | None] = None   # env var with an API key, if any
     has_details: ClassVar[bool] = False      # True if `details()` makes extra calls
+    search_unavailable: ClassVar[str] = ""   # why `pull` cannot list companies (import only)
     provides: ClassVar[str] = ""    # one line for `grizly sources`
 
     def __init__(self, user_agent: str) -> None:

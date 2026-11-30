@@ -76,6 +76,26 @@ python3 grizly.py sources
 | `cz-ares` | CZ | free, no key | name, CZ-NACE, region, legal form, founded, employee band, officers | estimate (profile) |
 | `no-brreg` | NO | free, no key | name, SN code, county, legal form, founded, **exact employees**, **website**, officers | **published accounts** |
 | `fr-sirene` | FR | free, no key | name, NAF, region, legal form, founded, employee band, officers, **opt-out flag** | **published (when filed)** |
+| `sk-rpo` | SK | free, no key | name, SK NACE, region, legal form, founded, officers, insolvency (RPO monthly export, indexed locally); employee band (RÚZ, often not stated) | **published (RÚZ statements)** |
+| `de-gleif` | DE | free, no key | LEI holders only (~244 k active): name, Bundesland, legal form, founded, **insolvency** (insolvenzbekanntmachungen.de, one company per check). **No industry codes**: name keywords instead | — |
+| `hu-vies` | HU | free, no key | **import only** (no free listing without CAPTCHA): county, legal form, founded, insolvency/liquidation from VIES (NAV name suffix) + GLEIF | — |
+
+Country notes, all verified live 2026-11-30:
+
+- **Slovakia.** The RPO search API cannot filter by NACE (full-text on the activity
+  name, 500-result cap, no paging), so the first `pull` streams the monthly RPO
+  export (~950 MB gzip) into `$GRIZLY_CACHE/sk-rpo/` (~3 min, 45 MB) and filters it
+  locally; later pulls are instant until the next export. Codes match by prefix on
+  the 4-digit SK NACE class (`46` = all wholesale, `46110` is cut to `4611`).
+- **Germany.** Neither GLEIF nor the Handelsregister has WZ codes, and the
+  Handelsregister allows only 60 retrievals per hour. `--industry` takes German
+  name keywords (`Maschinenbau`, `Großhandel*`; whole word, `*` = prefix, write the
+  umlauts). Only companies with an LEI are covered, and there are no employees
+  or revenue, so revenue-based rules stay unknown until a website signal provides them.
+- **Hungary.** Every free company search (e-cegjegyzek, e-beszamolo, KSH, NAV,
+  BRIS) sits behind a CAPTCHA. Bring a list with tax numbers:
+  `grizly.py import --in list.csv --country HU --map company_id=Adószám --map name=Név --details`.
+  `--details` works for any country with a details adapter, never overwriting the file's own values.
 
 Every adapter's verified limits (caps, which filters work, quirks) are in its
 module docstring — read them before changing a query. Examples: ARES matches
@@ -251,6 +271,10 @@ with 6 pages (27 000 chars) costs **~$0.07** on Sonnet, less when pages are shor
 
 Candidates: UK Companies House (free key), Denmark CVR, Finland PRH, Estonia
 e-Business Register, Poland KRS/REGON.
+
+An adapter that can only enrich (no free listing, like `hu-vies`) sets
+`search_unavailable` to the reason; `pull` then stops with that message and
+`import --details` is the way in.
 
 ## Development
 

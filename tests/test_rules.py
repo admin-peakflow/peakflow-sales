@@ -137,6 +137,21 @@ class Exclusions(unittest.TestCase):
         self.assertEqual(row["lead_offer"], "NONE")
         self.assertIn("DO_NOT_CONTACT", row["tags"])
 
+    def test_liquidation_beats_every_rule(self) -> None:
+        row = {"company_id": "1", "country": "HU", "industry_codes": "46110",
+               "employees_min": "40", "employees_max": "99", "revenue": "500000000",
+               "revenue_currency": "CZK", "sells_physical_goods": "yes",
+               "sales_people_estimate": "5", "registry_flags": "liquidation"}
+        rules.classify(row, P, static_fx())
+        self.assertEqual(row["lead_offer"], "NONE")
+        self.assertIn("LIQUIDATION", row["tags"])
+
+    def test_sk_revenue_in_eur_is_converted(self) -> None:
+        row = {"company_id": "1", "country": "SK", "revenue": "640000",
+               "revenue_currency": "EUR"}
+        rules.classify(row, P, static_fx({"CZK": 25.0}))
+        self.assertNotIn("POD_PRAHEM", row["tags"])  # 640 k EUR = 16 M CZK > 10 M floor
+
 
 if __name__ == "__main__":
     unittest.main()

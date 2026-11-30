@@ -1,0 +1,90 @@
+{
+ "valid": {
+  "isValid": true,
+  "requestDate": "2026-11-30T19:15:41.509Z",
+  "userError": "VALID",
+  "name": "MAGYAR TELEKOM TÁVKÖZLÉSI NYILVÁNOSAN MŰKÖDŐ RÉSZVÉNYTÁRSASÁG",
+  "address": "KONYVES KALMAN KÖRÚT 36 1097 BUDAPEST",
+  "requestIdentifier": "",
+  "originalVatNumber": "10773381",
+  "vatNumber": "10773381",
+  "viesApproximate": {
+   "name": "---",
+   "street": "---",
+   "postalCode": "---",
+   "city": "---",
+   "companyType": "---",
+   "matchName": 3,
+   "matchStreet": 3,
+   "matchPostalCode": 3,
+   "matchCity": 3,
+   "matchCompanyType": 3
+  }
+ },
+ "felszamolas": {
+  "isValid": true,
+  "requestDate": "2026-11-30T19:15:42.522Z",
+  "userError": "VALID",
+  "name": "ADU ALBA KERESKEDELMI ÉS SZOLGÁLTATÓ KORLÁTOLT FELELŐSSÉGŰ TÁRSASÁG \"FELSZÁMOLÁS ALATT\"",
+  "address": "FINN UTCA 5 8000 SZÉKESFEHÉRVÁR",
+  "requestIdentifier": "",
+  "originalVatNumber": "13055756",
+  "vatNumber": "13055756",
+  "viesApproximate": {
+   "name": "---",
+   "street": "---",
+   "postalCode": "---",
+   "city": "---",
+   "companyType": "---",
+   "matchName": 3,
+   "matchStreet": 3,
+   "matchPostalCode": 3,
+   "matchCity": 3,
+   "matchCompanyType": 3
+  }
+ },
+ "vegelszamolas": {
+  "isValid": true,
+  "requestDate": "2026-11-30T19:15:43.530Z",
+  "userError": "VALID",
+  "name": "TOP 21. KERESKEDELMI ÉS SZOLGÁLTATÓ KORLÁTOLT FELELŐSSÉGŰ TÁRSASÁG \"VÉGELSZÁMOLÁS ALATT\"",
+  "address": "KISS JANOS UTCA 45-47 1174 BUDAPEST",
+  "requestIdentifier": "",
+  "originalVatNumber": "12871351",
+  "vatNumber": "12871351",
+  "viesApproximate": {
+   "name": "---",
+   "street": "---",
+   "postalCode": "---",
+   "city": "---",
+   "companyType": "---",
+   "matchName": 3,
+   "matchStreet": 3,
+   "matchPostalCode": 3,
+   "matchCity": 3,
+   "matchCompanyType": 3
+  }
+ },
+ "invalid": {
+  "isValid": false,
+  "requestDate": "2026-11-30T19:15:50.839Z",
+  "userError": "INVALID",
+  "name": "",
+  "address": "",
+  "requestIdentifier": "",
+  "originalVatNumber": "25792511",
+  "vatNumber": "25792511",
+  "viesApproximate": {
+   "name": "---",
+   "street": "---",
+   "postalCode": "---",
+   "city": "---",
+   "companyType": "---",
+   "matchName": 3,
+   "matchStreet": 3,
+   "matchPostalCode": 3,
+   "matchCity": 3,
+   "matchCompanyType": 3
+  }
+ }
+}

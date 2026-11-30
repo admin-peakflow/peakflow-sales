@@ -1,0 +1,390 @@
+{
+ "_note": "api.gleif.org lei-records, 2026-11-30: DE-BY + legalName=Maschinenbau (cursor page of 3) + one e.K. whose owner name was replaced",
+ "meta": {
+  "goldenCopy": {
+   "publishDate": "2026-11-30T08:00:00Z"
+  },
+  "pagination": {
+   "perPage": 3,
+   "total": 79
+  }
+ },
+ "links": {
+  "first": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalAddress.country%5D=DE&filter%5Bentity.addresses.region%5D=DE-BY&filter%5Bentity.status%5D=ACTIVE&filter%5Bentity.legalName%5D=Maschinenbau&page%5Bcursor%5D=%2A&page%5Bsize%5D=3",
+  "next": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalAddress.country%5D=DE&filter%5Bentity.addresses.region%5D=DE-BY&filter%5Bentity.status%5D=ACTIVE&filter%5Bentity.legalName%5D=Maschinenbau&page%5Bcursor%5D=AoE%2FOjM5MTIwMDBaSUVBSFFSVUdRNTEyfDE2fDBhOTNlOTlkZTg5ZGNkNzg3MGJkYWVkZWIxZTU1NWMyNzkyNmVkYTZhYWRiZTM0ZTljMzRiN2Y0ZGRhYjhlNDV8&page%5Bsize%5D=3"
+ },
+ "data": [
+  {
+   "type": "lei-records",
+   "id": "3912000BJ05CCORLHG34",
+   "attributes": {
+    "lei": "3912000BJ05CCORLHG34",
+    "entity": {
+     "legalName": {
+      "name": "SCHALLINA Maschinenbau GmbH",
+      "language": "de"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "de",
+      "addressLines": [
+       "Willstätterstrasse 59"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Nürnberg",
+      "region": "DE-BY",
+      "country": "DE",
+      "postalCode": "90449"
+     },
+     "headquartersAddress": {
+      "language": "de",
+      "addressLines": [
+       "Willstätterstrasse 59"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Nürnberg",
+      "region": "DE-BY",
+      "country": "DE",
+      "postalCode": "90449"
+     },
+     "registeredAt": {
+      "id": "RA000311",
+      "other": null
+     },
+     "registeredAs": "HRB 2027",
+     "jurisdiction": "DE",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "2HBR",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "1973-10-29T23:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2017-12-12T17:22:59Z",
+     "lastUpdateDate": "2026-10-18T16:37:02Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-12-12T17:22:59Z",
+     "managingLou": "39120001KULK7200U106",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000311",
+      "other": null
+     },
+     "validatedAs": "HRB 2027",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": null,
+    "qcc": "QDER9MVETG",
+    "gem": null,
+    "spglobal": [
+     "551048961"
+    ],
+    "conformityFlag": "CONFORMING"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "3912000YW7YEIF1FHZ10",
+   "attributes": {
+    "lei": "3912000YW7YEIF1FHZ10",
+    "entity": {
+     "legalName": {
+      "name": "Anton Beispiel, Maschinenbau GmbH",
+      "language": "de"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "de",
+      "addressLines": [
+       "Dürreseeweg 17"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Mainbernheim",
+      "region": "DE-BY",
+      "country": "DE",
+      "postalCode": "97350"
+     },
+     "headquartersAddress": {
+      "language": "de",
+      "addressLines": [
+       "Dürreseeweg 17"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Mainbernheim",
+      "region": "DE-BY",
+      "country": "DE",
+      "postalCode": "97350"
+     },
+     "registeredAt": {
+      "id": "RA000370",
+      "other": null
+     },
+     "registeredAs": "HRB 1485",
+     "jurisdiction": "DE",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "2HBR",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "1980-01-27T23:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2018-02-01T08:01:41Z",
+     "lastUpdateDate": "2026-01-05T11:57:36Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-02-01T08:01:41Z",
+     "managingLou": "39120001KULK7200U106",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000370",
+      "other": null
+     },
+     "validatedAs": "HRB 1485",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": null,
+    "qcc": "QDEH5CH0SB",
+    "gem": null,
+    "spglobal": [
+     "558587455"
+    ],
+    "conformityFlag": "CONFORMING"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "3912000ZIEAHQRUGQ512",
+   "attributes": {
+    "lei": "3912000ZIEAHQRUGQ512",
+    "entity": {
+     "legalName": {
+      "name": "Paul Muster Maschinenbau GmbH",
+      "language": "de"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "de",
+      "addressLines": [
+       "Am Steinfeld 1"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Forstern",
+      "region": "DE-BY",
+      "country": "DE",
+      "postalCode": "85659"
+     },
+     "headquartersAddress": {
+      "language": "de",
+      "addressLines": [
+       "Am Steinfeld 1"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Forstern",
+      "region": "DE-BY",
+      "country": "DE",
+      "postalCode": "85659"
+     },
+     "registeredAt": {
+      "id": "RA000304",
+      "other": null
+     },
+     "registeredAs": "HRB 92434",
+     "jurisdiction": "DE",
+     "category": "GENERAL",
+     "legalForm": {
+      "id": "2HBR",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "1990-09-25T22:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2018-01-17T19:46:42Z",
+     "lastUpdateDate": "2026-11-23T20:03:14Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2028-01-17T19:46:42Z",
+     "managingLou": "39120001KULK7200U106",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000304",
+      "other": null
+     },
+     "validatedAs": "HRB 92434",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": null,
+    "qcc": "QDEH3EUFG7",
+    "gem": null,
+    "spglobal": [
+     "231688774"
+    ],
+    "conformityFlag": "CONFORMING"
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "5299002ABFA09HJD8G60",
+   "attributes": {
+    "lei": "5299002ABFA09HJD8G60",
+    "entity": {
+     "legalName": {
+      "name": "Mustermann Wasserkraftanlagen Turbinen-Maschinenbau e.K.",
+      "language": "de"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "de",
+      "addressLines": [
+       "Musterstraße 1"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Pleystein",
+      "region": "DE-BY",
+      "country": "DE",
+      "postalCode": "92714"
+     },
+     "headquartersAddress": {
+      "language": "de",
+      "addressLines": [
+       "Musterstraße 1"
+      ],
+      "addressNumber": null,
+      "addressNumberWithinBuilding": null,
+      "mailRouting": null,
+      "city": "Pleystein",
+      "region": "DE-BY",
+      "country": "DE",
+      "postalCode": "92714"
+     },
+     "registeredAt": {
+      "id": "RA000362",
+      "other": null
+     },
+     "registeredAs": "HRA 444",
+     "jurisdiction": "DE",
+     "category": "SOLE_PROPRIETOR",
+     "legalForm": {
+      "id": "OL20",
+      "other": null
+     },
+     "associatedEntity": {
+      "lei": null,
+      "name": null
+     },
+     "status": "ACTIVE",
+     "expiration": {
+      "date": null,
+      "reason": null
+     },
+     "successorEntity": {
+      "lei": null,
+      "name": null
+     },
+     "successorEntities": [],
+     "creationDate": "1965-06-02T23:00:00Z",
+     "subCategory": null,
+     "otherAddresses": [],
+     "eventGroups": []
+    },
+    "registration": {
+     "initialRegistrationDate": "2015-12-22T14:48:19Z",
+     "lastUpdateDate": "2025-12-30T15:02:11Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-02-27T13:25:10Z",
+     "managingLou": "5299000J2N45DDNE4Y28",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000362",
+      "other": null
+     },
+     "validatedAs": "HRA 444",
+     "otherValidationAuthorities": []
+    },
+    "bic": null,
+    "mic": null,
+    "ocid": null,
+    "qcc": null,
+    "gem": null,
+    "spglobal": [
+     "256826989"
+    ],
+    "conformityFlag": "CONFORMING"
+   }
+  }
+ ]
+}

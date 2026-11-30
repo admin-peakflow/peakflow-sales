@@ -21,9 +21,11 @@ from grizly.profile import Cond, Offer, Profile
 from grizly.schema import (
     ESTIMATE_FLAG,
     FLAG_INSOLVENCY,
+    FLAG_LIQUIDATION,
     FLAG_OPT_OUT,
     TAG_DO_NOT_CONTACT,
     TAG_INSOLVENT,
+    TAG_LIQUIDATION,
     key,
 )
 from grizly.util import age_years, fmt_int, norm_code, num, split_cell, tri
@@ -209,6 +211,8 @@ def classify(row: dict[str, str], profile: Profile, fx: FX,
         tags.add(TAG_DO_NOT_CONTACT)
     if FLAG_INSOLVENCY in f["registry_flags"]:
         tags.add(TAG_INSOLVENT)
+    if FLAG_LIQUIDATION in f["registry_flags"]:
+        tags.add(TAG_LIQUIDATION)
     if suppressor:
         tags.update(suppressor.tags_for(row))
     f["tags"] = sorted(tags)

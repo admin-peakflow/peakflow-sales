@@ -45,6 +45,8 @@ def cmd_pull(args: argparse.Namespace) -> int:
     if not source_name:
         raise SourceError("no source: pass --source or define [markets] in the profile")
     source = sources.get(source_name, ctx.user_agent)
+    if source.search_unavailable:
+        raise SourceError(source.search_unavailable)
     codes = split_arg(args.industry, spaces=True) or (market.industry_codes if market else [])
     if not codes:
         raise SourceError("no industry codes: pass --industry or set industry_codes in the market")
@@ -72,7 +74,8 @@ def cmd_import(args: argparse.Namespace) -> int:
             raise SourceError(f"--map expects column=Header, got '{item}'")
         k, v = item.split("=", 1)
         mapping[k.strip()] = v.strip()
-    return import_csv(_ctx(args), Path(args.input), Path(args.out), mapping, args.country)
+    return import_csv(_ctx(args), Path(args.input), Path(args.out), mapping, args.country,
+                      details=args.details)
 
 
 def cmd_enrich(args: argparse.Namespace) -> int:
@@ -353,6 +356,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--in", dest="input", required=True)
     sp.add_argument("--out", default="grizly.csv")
     sp.add_argument("--country", help="ISO 3166-1 alpha-2 for rows without one")
+    sp.add_argument("--details", action="store_true",
+                    help="look up registry details per company (HU: VIES + GLEIF, SK: RÚZ…)")
     sp.add_argument("--map", action="append", metavar="COLUMN=Header",
                     help="grizly column = header in your file; repeat")
     sp.set_defaults(func=cmd_import)

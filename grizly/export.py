@@ -20,7 +20,7 @@ from pathlib import Path
 
 from grizly import csvio, sources, verify
 from grizly.pipeline import Context
-from grizly.schema import FLAG_INSOLVENCY, key
+from grizly.schema import FLAG_INSOLVENCY, FLAG_LIQUIDATION, key
 from grizly.util import split_cell
 
 LEADS = "leady.csv"
@@ -139,7 +139,7 @@ def export(ctx: Context, data: Path, out_dir: Path, *, check_registry: bool,
                 s.unchecked += 1
             else:
                 s.checked += 1
-                flags[k] = (flags.get(k, set()) - {FLAG_INSOLVENCY}) | set(live)
+                flags[k] = (flags.get(k, set()) - {FLAG_INSOLVENCY, FLAG_LIQUIDATION}) | set(live)
             if i % 250 == 0:
                 say(f"  {i}/{len(good)}")
 
@@ -222,7 +222,15 @@ def contact_text(c: dict[str, str]) -> str:
 def insolvent_row(r: dict[str, str], today: str) -> dict[str, str]:
     return {"ico": r.get("company_id") or "", "nazev": r.get("name") or "",
             "kraj": r.get("hq_region") or "", "mesto": r.get("hq_city") or "",
-            "zjisteno_dne": today, "zdroj": "insolvenční rejstřík (ARES)"}
+            "zjisteno_dne": today,
+            "zdroj": INSOLVENCY_SOURCE.get(str(r.get("country") or "").upper(),
+                                           "registr " + str(r.get("source") or ""))}
+
+
+INSOLVENCY_SOURCE = {
+    "CZ": "insolvenční rejstřík (ARES)", "SK": "RPO (konkurz/reštrukturalizácia)",
+    "DE": "insolvenzbekanntmachungen.de", "HU": "NAV/VIES (felszámolás alatt)",
+}
 
 
 def write(path: Path, rows: list[dict[str, str]], columns: list[str], ctx: Context) -> None:
