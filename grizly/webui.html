@@ -64,6 +64,14 @@
   .msg { min-height: 20px; font-size: 13px; }
   .upload { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
   .upload input[type=file] { width: auto; flex: 1; }
+  .ext { display: grid; gap: 12px; }
+  .extrun { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .extrun .top { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .extrun .top b { margin-right: auto; }
+  .bar { height: 8px; border-radius: 6px; background: var(--line); overflow: hidden; margin: 8px 0 4px; }
+  .bar span { display: block; height: 100%; background: var(--accent); }
+  .extlogs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .extlogs button { padding: 3px 9px; font-size: 12.5px; }
 </style>
 </head>
 <body>
@@ -164,6 +172,15 @@
     <p class="hint" id="logname"></p>
   </section>
 
+  <section class="wide" id="extsec" hidden>
+    <div class="jobbar">
+      <h2 class="grow" style="margin:0">Běhy mimo UI <span class="muted" id="extsrc"></span></h2>
+      <span id="extstate" class="muted"></span>
+    </div>
+    <p class="hint">Dávky spuštěné jinde (Hermes na svém serveru). Jen ke čtení: zastavit je jde tam, kde běží. Soubory z nich se tu nezobrazují, výsledky jsou v BigQuery.</p>
+    <div class="ext" id="ext"></div>
+  </section>
+
   <section class="wide">
     <h2>Soubory</h2>
     <p class="hint">Na serveru jsou v <code>/data/coolify/applications/tu3vml3507hbyrbk92qqqc7h/data</code>. Hlavní výstupy: <b>grizly.csv</b> (firmy) a <b>contacts-grizly.csv</b> (kontakty).</p>
@@ -192,7 +209,7 @@
 "use strict";
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-let viewing = null, offset = 0, follow = true, lastJob = null;
+let viewing = null, offset = 0, follow = true, lastJob = null, viewingExt = null;
 
 async function api(path, opts = {}) {
   const r = await fetch(path, { ...opts, headers: { "X-Grizly": "1", ...(opts.headers || {}) } });
@@ -248,11 +265,24 @@ $("#upbtn").onclick = async () => {
 };
 
 function openLog(path, followIt) {
-  viewing = path; offset = 0; follow = followIt;
+  viewing = path; offset = 0; follow = followIt; viewingExt = null;
   $("#log").textContent = ""; $("#logname").innerHTML = `<a href="/files/${esc(path)}">${esc(path)}</a> · stáhnout`;
   pollLog();
 }
+function openExtLog(path, label) {
+  viewing = null; viewingExt = path;
+  $("#log").textContent = "načítám…"; $("#logname").textContent = "běh mimo UI: " + label;
+  pollLog();
+}
 async function pollLog() {
+  if (viewingExt) {
+    try {
+      const r = await api(`/api/external/log?path=${encodeURIComponent(viewingExt)}`);
+      const pre = $("#log"), atBottom = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 30;
+      if (pre.textContent !== r.text) { pre.textContent = r.text || "(prázdný log)"; if (atBottom) pre.scrollTop = pre.scrollHeight; }
+    } catch (e) { $("#log").textContent = e.message; }
+    return;
+  }
   if (!viewing) return;
   try {
     const r = await api(`/api/log?path=${encodeURIComponent(viewing)}&offset=${offset}`);
@@ -294,6 +324,34 @@ async function refresh() {
      <td class="num"><button class="ghost" data-log="${esc(f.path)}">zobrazit</button></td></tr>`).join("")
     || `<tr><td colspan="4" class="muted">zatím žádný běh z tohoto rozhraní</td></tr>`;
   $$("[data-log]").forEach(b => b.onclick = () => openLog(b.dataset.log, false));
+  renderExternal(s.external, s.now);
+}
+
+const ST = { running: ["běží", "warn"], done: ["hotovo", "ok"], stopped: ["zastaveno", "bad"], failed: ["chyba", "bad"],
+             waiting: ["čeká", "muted"], idle: ["nečinný", "muted"] };
+function renderExternal(x, now) {
+  $("#extsec").hidden = !(x && x.runs && x.runs.length);
+  if (!x || !x.runs) return;
+  $("#extsrc").textContent = "· " + x.source;
+  $("#extstate").innerHTML = x.stale ? `<span class="bad">zpráva před ${dur(now - x.received)} — reportér nebo server neodpovídá</span>`
+                                     : `aktualizováno před ${dur(now - x.received)}`;
+  const pct = r => r.total ? Math.min(100, 100 * (r.done || 0) / r.total) : 0;
+  const n = v => v == null ? "–" : Math.round(v).toLocaleString("cs-CZ");
+  $("#ext").innerHTML = x.runs.map(r => {
+    const [label, cls] = ST[r.status] || ST.idle;
+    const eta = r.status === "running" && r.eta_s ? ` · zbývá ~${dur(r.eta_s)}` : "";
+    const rate = r.rate_per_min ? ` · ${r.rate_per_min.toFixed(1).replace(".", ",")} firem/min` : "";
+    const regs = r.regions_total ? ` · regiony ${n(r.regions_done)}/${n(r.regions_total)}` : "";
+    return `<div class="extrun"><div class="top"><b>${esc(r.title)}</b><span class="badge ${cls}">${label}</span>
+        <span class="muted">${esc(r.step)}${regs}</span></div>
+      ${r.total ? `<div class="bar"><span style="width:${pct(r).toFixed(1)}%"></span></div>` : ""}
+      <div class="muted">${r.total ? `${n(r.done)} / ${n(r.total)} firem (${pct(r).toFixed(0)} %)` : ""}${r.ok != null ? ` · <span class="ok">s webem ${n(r.ok)}</span>` : ""}${r.failed != null ? ` · bez webu / chyba ${n(r.failed)}` : ""}${rate}${eta}</div>
+      ${r.current ? `<div class="muted">teď: ${esc(r.current)}</div>` : ""}
+      ${r.message ? `<div class="${r.status === "stopped" || r.status === "failed" ? "bad" : "muted"}">${esc(r.message)}</div>` : ""}
+      <div class="extlogs">${r.logs.map(l => `<button class="ghost" data-ext="${esc(l.path)}" data-label="${esc(r.title + " · " + l.name)}">${esc(l.name)}${l.status === "running" ? " ●" : ""}</button>`).join("")}</div>
+    </div>`;
+  }).join("");
+  $$("[data-ext]").forEach(b => b.onclick = () => openExtLog(b.dataset.ext, b.dataset.label));
 }
 
 async function init() {

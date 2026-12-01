@@ -13,6 +13,13 @@ Security: HTTP Basic auth on every request except /healthz (password from
 GRIZLY_UI_PASSWORD, the UI refuses to start without one), POSTs need the
 `X-Grizly` header so another site cannot submit a form, arguments are built from
 whitelisted fields (no shell), and every path stays inside the data directory.
+
+Runs started elsewhere (e.g. by the Hermes agent on its own box) can report here:
+POST /api/external with `Authorization: Bearer $GRIZLY_FEED_TOKEN` and a JSON
+snapshot {source, runs: [{id, status, step, done, total, ok, failed, ..., logs:
+[{name, text}]}]}. The page shows them read-only under "Běhy mimo UI" (no stop
+button: the UI does not own those processes). Without GRIZLY_FEED_TOKEN the
+endpoint is off.
 """
 
 from __future__ import annotations
@@ -40,7 +47,12 @@ from grizly import profile as profiles
 
 ENTRY = Path(__file__).resolve().parent.parent / "grizly.py"
 LOG_DIR = "logs"
-HIDDEN = {"grizly-cache", LOG_DIR, "_archiv", "ledger"}   # not listed as data files
+EXTERNAL_DIR = "external"   # snapshots + log tails of runs started outside the UI
+HIDDEN = {"grizly-cache", LOG_DIR, "_archiv", "ledger", EXTERNAL_DIR}   # not listed as data files
+EXT_ID = re.compile(r"^[\w.-]{1,80}$")
+EXT_MAX_BODY = 4 * 1024 * 1024
+EXT_MAX_LOG = 200_000          # chars kept per log tail
+EXT_STATUSES = {"running", "done", "stopped", "failed", "waiting", "idle"}
 MAX_UPLOAD = 50 * 1024 * 1024
 # a file name, optionally one folder deep: run-1300/chunk-06.csv
 REL_PATH = re.compile(r"^(?:[\w.-]+/)?[\w.-]+$")
@@ -250,6 +262,75 @@ def list_logs(data: Path, limit: int = 30) -> list[dict[str, Any]]:
              "mtime": p.stat().st_mtime} for p in logs]
 
 
+def _num(v: Any) -> float | None:
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if f == f and abs(f) < 1e12 else None
+
+
+def save_external(data: Path, body: dict[str, Any], now: float | None = None) -> dict[str, Any]:
+    """Validate + store a snapshot of runs started outside the UI. Text fields are cut, ids
+    whitelisted, log tails stored as files under external/ (never served as data files)."""
+    now = time.time() if now is None else now
+    if not isinstance(body, dict) or not isinstance(body.get("runs"), list):
+        raise BadRequest("očekávám {runs: [...]}")
+    d = data / EXTERNAL_DIR
+    (d / "logs").mkdir(parents=True, exist_ok=True)
+    runs = []
+    for r in body["runs"][:50]:
+        if not isinstance(r, dict) or not EXT_ID.match(str(r.get("id") or "")):
+            raise BadRequest("běh bez platného id")
+        status = str(r.get("status") or "idle")
+        run: dict[str, Any] = {
+            "id": str(r["id"]), "status": status if status in EXT_STATUSES else "idle",
+            "title": str(r.get("title") or r["id"])[:120],
+            "step": str(r.get("step") or "")[:80],
+            "current": str(r.get("current") or "")[:120],
+            "message": str(r.get("message") or "")[:300],
+            **{k: _num(r.get(k)) for k in ("done", "total", "ok", "failed", "eta_s", "rate_per_min",
+                                           "started", "updated", "regions_done", "regions_total")},
+            "logs": [],
+        }
+        for lg in (r.get("logs") or [])[:20]:
+            name = str((lg or {}).get("name") or "")
+            if not EXT_ID.match(name):
+                continue
+            rel = f"{run['id']}--{name}"
+            text = str(lg.get("text") or "")[-EXT_MAX_LOG:]
+            (d / "logs" / f"{rel}.log").write_text(text, encoding="utf-8")
+            status_txt = str(lg.get("status") or "")[:20]
+            run["logs"].append({"name": name, "path": rel, "status": status_txt,
+                                "done": _num(lg.get("done")), "total": _num(lg.get("total"))})
+        runs.append(run)
+    snap = {"source": str(body.get("source") or "externí")[:60], "received": now, "runs": runs}
+    tmp = d / "state.json.tmp"
+    tmp.write_text(json.dumps(snap, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(d / "state.json")
+    return snap
+
+
+def load_external(data: Path, now: float | None = None) -> dict[str, Any] | None:
+    now = time.time() if now is None else now
+    try:
+        raw = (data / EXTERNAL_DIR / "state.json").read_text(encoding="utf-8")
+        snap: dict[str, Any] = json.loads(raw)
+    except (OSError, ValueError):
+        return None
+    snap["stale"] = now - float(snap.get("received") or 0) > 300  # reporter silent 5 min
+    return snap
+
+
+def external_log(data: Path, rel: str) -> str:
+    if not re.match(r"^[\w.-]{1,80}--[\w.-]{1,80}$", rel):
+        raise BadRequest("neplatný log")
+    path = data / EXTERNAL_DIR / "logs" / f"{rel}.log"
+    if not path.is_file():
+        raise BadRequest("log neexistuje")
+    return path.read_text(encoding="utf-8", errors="replace")
+
+
 def safe_path(data: Path, rel: str) -> Path:
     if not REL_PATH.match(rel) or rel.split("/")[0] == "grizly-cache":
         raise BadRequest("neplatná cesta")
@@ -285,8 +366,9 @@ def meta(profile_name: str | None) -> dict[str, Any]:
 # --------------------------------------------------------------------------- http
 
 def make_handler(runner: Runner, user: str, password: str, profile_name: str | None,
-                 page: bytes) -> type[BaseHTTPRequestHandler]:
+                 page: bytes, feed_token: str = "") -> type[BaseHTTPRequestHandler]:
     expected = "Basic " + base64.b64encode(f"{user}:{password}".encode()).decode()
+    expected_feed = f"Bearer {feed_token}" if len(feed_token) >= 24 else ""
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "grizly-ui"
@@ -338,7 +420,8 @@ def make_handler(runner: Runner, user: str, password: str, profile_name: str | N
                 if job is not None and runner.current is not None:
                     job["running"] = runner.current.running
             return {"job": job, "files": list_files(runner.data),
-                    "logs": list_logs(runner.data), "now": time.time()}
+                    "logs": list_logs(runner.data), "now": time.time(),
+                    "external": load_external(runner.data)}
 
         # ---------------------------------------------------------------- GET
         def do_GET(self) -> None:
@@ -356,6 +439,8 @@ def make_handler(runner: Runner, user: str, password: str, profile_name: str | N
                     self._json(meta(profile_name))
                 elif url.path == "/api/state":
                     self._json(self._state())
+                elif url.path == "/api/external/log":
+                    self._json({"text": external_log(runner.data, q.get("path", [""])[0])})
                 elif url.path == "/api/log":
                     path = safe_path(runner.data, q.get("path", [""])[0])
                     offset = max(0, int(q.get("offset", ["0"])[0] or 0))
@@ -384,6 +469,21 @@ def make_handler(runner: Runner, user: str, password: str, profile_name: str | N
 
         # ---------------------------------------------------------------- POST
         def do_POST(self) -> None:
+            if urlparse(self.path).path == "/api/external":
+                # machine endpoint: its own bearer token, never the UI password
+                got = self.headers.get("Authorization", "")
+                ok = bool(expected_feed) and hmac.compare_digest(
+                    got.encode(), expected_feed.encode()
+                )
+                if not ok:
+                    self._error("neautorizováno", 401)
+                    return
+                try:
+                    snap = save_external(runner.data, json.loads(self._body(EXT_MAX_BODY) or b"{}"))
+                    self._json({"ok": True, "runs": len(snap["runs"])})
+                except (BadRequest, json.JSONDecodeError) as e:
+                    self._error(str(e))
+                return
             if not self._authorized():
                 return
             if self.headers.get("X-Grizly") != "1":
@@ -433,7 +533,8 @@ def serve(host: str, port: int, profile_name: str | None, data: Path | None = No
     data = (data or Path.cwd()).resolve()
     page = (Path(__file__).with_name("webui.html")).read_bytes()
     runner = Runner(data)
-    handler = make_handler(runner, user, password, profile_name, page)
+    feed_token = os.environ.get("GRIZLY_FEED_TOKEN", "").strip()
+    handler = make_handler(runner, user, password, profile_name, page, feed_token)
     httpd = ThreadingHTTPServer((host, port), handler)
     httpd.daemon_threads = True
     print(f"grizly UI on http://{host}:{port}  (user {user}, data {data})", flush=True)

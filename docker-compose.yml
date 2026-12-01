@@ -26,6 +26,8 @@ services:
       # --- web UI login (user defaults to peakflow) ---
       GRIZLY_UI_USER: ${GRIZLY_UI_USER:-peakflow}
       GRIZLY_UI_PASSWORD: ${GRIZLY_UI_PASSWORD:-}
+      # bearer token for POST /api/external (progress of runs started outside the UI, e.g. by Hermes); empty = off
+      GRIZLY_FEED_TOKEN: ${GRIZLY_FEED_TOKEN:-}
       # --- optional ---
       SERPER_API_KEY: ${SERPER_API_KEY:-}
       GRIZLY_PROFILE: ${GRIZLY_PROFILE:-peakflow}

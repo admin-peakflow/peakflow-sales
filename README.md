@@ -247,6 +247,7 @@ with 6 pages (27 000 chars) costs **~$0.07** on Sonnet, less when pages are shor
 | `CLAUDE_CODE_OAUTH_TOKEN` | — | subscription token for `enrich`, the only credential used |
 | `GRIZLY_UI_USER` | `peakflow` | web UI login |
 | `GRIZLY_UI_PASSWORD` | — | web UI password, required for `ui` (12+ characters) |
+| `GRIZLY_FEED_TOKEN` | — | bearer token (24+ chars) that lets runs started outside the UI report progress to `POST /api/external`; shown read-only under "Běhy mimo UI" |
 | `GRIZLY_PROFILE` | `peakflow` | default profile |
 | `SERPER_API_KEY` | — | optional website search |
 | `GRIZLY_MODEL` | `sonnet` | model for `claude -p` |
