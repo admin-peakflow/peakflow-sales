@@ -248,6 +248,7 @@ with 6 pages (27 000 chars) costs **~$0.07** on Sonnet, less when pages are shor
 | `GRIZLY_UI_USER` | `peakflow` | web UI login |
 | `GRIZLY_UI_PASSWORD` | — | web UI password, required for `ui` (12+ characters) |
 | `GRIZLY_FEED_TOKEN` | — | bearer token (24+ chars) that lets runs started outside the UI report progress to `POST /api/external`; shown read-only under "Běhy mimo UI" |
+| `GRIZLY_EXPORT_TOKEN` | — | bearer token (24+ chars) for the read-only data export `GET /api/export/files` and `/api/export/file?path=` (used by the BigQuery sync); a separate token because it can read lead data |
 | `GRIZLY_PROFILE` | `peakflow` | default profile |
 | `SERPER_API_KEY` | — | optional website search |
 | `GRIZLY_MODEL` | `sonnet` | model for `claude -p` |

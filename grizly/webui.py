@@ -20,6 +20,12 @@ snapshot {source, runs: [{id, status, step, done, total, ok, failed, ..., logs:
 [{name, text}]}]}. The page shows them read-only under "Běhy mimo UI" (no stop
 button: the UI does not own those processes). Without GRIZLY_FEED_TOKEN the
 endpoint is off.
+
+Read-only data export for a warehouse sync (BigQuery on the Hermes box): GET
+/api/export/files lists the data files (same list as the page) and GET
+/api/export/file?path=... returns one, both with `Authorization: Bearer
+$GRIZLY_EXPORT_TOKEN`. A separate token from the feed one: this one can read lead data.
+Without GRIZLY_EXPORT_TOKEN the endpoints are off.
 """
 
 from __future__ import annotations
@@ -365,10 +371,17 @@ def meta(profile_name: str | None) -> dict[str, Any]:
 
 # --------------------------------------------------------------------------- http
 
+def _bearer_ok(got: str, token: str) -> bool:
+    """Constant-time bearer check; a token shorter than 24 chars counts as unset (endpoint off)."""
+    if len(token) < 24:
+        return False
+    return hmac.compare_digest(got.encode(), f"Bearer {token}".encode())
+
+
 def make_handler(runner: Runner, user: str, password: str, profile_name: str | None,
-                 page: bytes, feed_token: str = "") -> type[BaseHTTPRequestHandler]:
+                 page: bytes, feed_token: str = "",
+                 export_token: str = "") -> type[BaseHTTPRequestHandler]:
     expected = "Basic " + base64.b64encode(f"{user}:{password}".encode()).decode()
-    expected_feed = f"Bearer {feed_token}" if len(feed_token) >= 24 else ""
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "grizly-ui"
@@ -429,9 +442,28 @@ def make_handler(runner: Runner, user: str, password: str, profile_name: str | N
             if url.path == "/healthz":
                 self._send(200, b"ok", "text/plain")
                 return
+            q = parse_qs(url.query)
+            if url.path.startswith("/api/export/"):
+                # machine endpoint for the warehouse sync: own bearer token, read-only
+                if not _bearer_ok(self.headers.get("Authorization", ""), export_token):
+                    self._error("neautorizováno", 401)
+                    return
+                try:
+                    if url.path == "/api/export/files":
+                        self._json({"files": list_files(runner.data), "now": time.time()})
+                    elif url.path == "/api/export/file":
+                        rel = q.get("path", [""])[0]
+                        if rel not in {f["path"] for f in list_files(runner.data)}:
+                            raise BadRequest("soubor není v seznamu")
+                        path = safe_path(runner.data, rel)
+                        self._send(200, path.read_bytes(), "application/octet-stream")
+                    else:
+                        self._error("nenalezeno", 404)
+                except (BadRequest, ValueError, OSError) as e:
+                    self._error(str(e))
+                return
             if not self._authorized():
                 return
-            q = parse_qs(url.query)
             try:
                 if url.path == "/":
                     self._send(200, page, "text/html; charset=utf-8")
@@ -471,11 +503,7 @@ def make_handler(runner: Runner, user: str, password: str, profile_name: str | N
         def do_POST(self) -> None:
             if urlparse(self.path).path == "/api/external":
                 # machine endpoint: its own bearer token, never the UI password
-                got = self.headers.get("Authorization", "")
-                ok = bool(expected_feed) and hmac.compare_digest(
-                    got.encode(), expected_feed.encode()
-                )
-                if not ok:
+                if not _bearer_ok(self.headers.get("Authorization", ""), feed_token):
                     self._error("neautorizováno", 401)
                     return
                 try:
@@ -534,7 +562,8 @@ def serve(host: str, port: int, profile_name: str | None, data: Path | None = No
     page = (Path(__file__).with_name("webui.html")).read_bytes()
     runner = Runner(data)
     feed_token = os.environ.get("GRIZLY_FEED_TOKEN", "").strip()
-    handler = make_handler(runner, user, password, profile_name, page, feed_token)
+    export_token = os.environ.get("GRIZLY_EXPORT_TOKEN", "").strip()
+    handler = make_handler(runner, user, password, profile_name, page, feed_token, export_token)
     httpd = ThreadingHTTPServer((host, port), handler)
     httpd.daemon_threads = True
     print(f"grizly UI on http://{host}:{port}  (user {user}, data {data})", flush=True)

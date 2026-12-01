@@ -158,5 +158,62 @@ class Server(unittest.TestCase):
             httpd.server_close()
 
 
+class Export(unittest.TestCase):
+    EXPORT = "export-token-0123456789abcdef"
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.data = Path(self.tmp.name)
+        (self.data / "out").mkdir()
+        (self.data / "out" / "leady.csv").write_text("skore;nabidka\n1;x\n", encoding="utf-8")
+        (self.data / "logs").mkdir()
+        (self.data / "logs" / "run.log").write_text("secret log", encoding="utf-8")
+        h = webui.make_handler(
+            webui.Runner(self.data), "u", "secret-secret", None, b"", TOKEN, self.EXPORT
+        )
+        self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), h)
+        self.base = f"http://127.0.0.1:{self.httpd.server_address[1]}"
+        threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
+
+    def tearDown(self) -> None:
+        self.httpd.shutdown()
+        self.httpd.server_close()
+        self.tmp.cleanup()
+
+    def get(self, path: str, token: str) -> tuple[int, bytes]:
+        r = urllib.request.Request(self.base + path, headers={"Authorization": f"Bearer {token}"})
+        try:
+            with urllib.request.urlopen(r, timeout=10) as resp:
+                return resp.status, resp.read()
+        except urllib.error.HTTPError as e:
+            return e.code, e.read()
+
+    def test_lists_and_serves_data_files_only_with_export_token(self) -> None:
+        self.assertEqual(self.get("/api/export/files", TOKEN)[0], 401)  # feed token can't read
+        status, body = self.get("/api/export/files", self.EXPORT)
+        self.assertEqual(status, 200)
+        self.assertEqual([f["path"] for f in json.loads(body)["files"]], ["out/leady.csv"])
+        status, body = self.get("/api/export/file?path=out/leady.csv", self.EXPORT)
+        self.assertEqual((status, body), (200, b"skore;nabidka\n1;x\n"))
+        for bad in ("logs/run.log", "../etc/passwd", "out/../logs/run.log"):
+            self.assertEqual(self.get(f"/api/export/file?path={bad}", self.EXPORT)[0], 400, bad)
+
+    def test_off_without_token(self) -> None:
+        h = webui.make_handler(webui.Runner(self.data), "u", "secret-secret", None, b"", TOKEN, "")
+        httpd = ThreadingHTTPServer(("127.0.0.1", 0), h)
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        try:
+            r = urllib.request.Request(
+                f"http://127.0.0.1:{httpd.server_address[1]}/api/export/files",
+                headers={"Authorization": "Bearer "},
+            )
+            with self.assertRaises(urllib.error.HTTPError) as e:
+                urllib.request.urlopen(r, timeout=10)
+            self.assertEqual(e.exception.code, 401)
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -28,6 +28,8 @@ services:
       GRIZLY_UI_PASSWORD: ${GRIZLY_UI_PASSWORD:-}
       # bearer token for POST /api/external (progress of runs started outside the UI, e.g. by Hermes); empty = off
       GRIZLY_FEED_TOKEN: ${GRIZLY_FEED_TOKEN:-}
+      # bearer token for GET /api/export/* (read-only data export for the BigQuery sync); empty = off
+      GRIZLY_EXPORT_TOKEN: ${GRIZLY_EXPORT_TOKEN:-}
       # --- optional ---
       SERPER_API_KEY: ${SERPER_API_KEY:-}
       GRIZLY_PROFILE: ${GRIZLY_PROFILE:-peakflow}
