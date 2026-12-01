@@ -22,7 +22,7 @@ button: the UI does not own those processes). Without GRIZLY_FEED_TOKEN the
 endpoint is off.
 
 Read-only data export for a warehouse sync (BigQuery on the Hermes box): GET
-/api/export/files lists the data files (same list as the page) and GET
+/api/export/files lists every .csv/.jsonl (archived runs too; no cache, logs, ledger) and GET
 /api/export/file?path=... returns one, both with `Authorization: Bearer
 $GRIZLY_EXPORT_TOKEN`. A separate token from the feed one: this one can read lead data.
 Without GRIZLY_EXPORT_TOKEN the endpoints are off.
@@ -259,6 +259,24 @@ def list_files(data: Path) -> list[dict[str, Any]]:
     return out
 
 
+EXPORT_SKIP = {"grizly-cache", LOG_DIR, "ledger", EXTERNAL_DIR}
+
+
+def export_files(data: Path) -> list[dict[str, Any]]:
+    """Everything a warehouse sync needs: every .csv/.jsonl at any depth, archived runs included
+    (_archiv), without cache, logs, ledger and the external-run snapshots."""
+    out: list[dict[str, Any]] = []
+    for path in sorted(data.rglob("*")):
+        rel = path.relative_to(data)
+        if (not path.is_file() or rel.parts[0] in EXPORT_SKIP
+                or path.suffix not in (".csv", ".jsonl")
+                or any(p.startswith(".") for p in rel.parts)):
+            continue
+        st = path.stat()
+        out.append({"path": rel.as_posix(), "size": st.st_size, "mtime": st.st_mtime})
+    return out
+
+
 def list_logs(data: Path, limit: int = 30) -> list[dict[str, Any]]:
     d = data / LOG_DIR
     if not d.is_dir():
@@ -450,12 +468,15 @@ def make_handler(runner: Runner, user: str, password: str, profile_name: str | N
                     return
                 try:
                     if url.path == "/api/export/files":
-                        self._json({"files": list_files(runner.data), "now": time.time()})
+                        self._json({"files": export_files(runner.data), "now": time.time()})
                     elif url.path == "/api/export/file":
                         rel = q.get("path", [""])[0]
-                        if rel not in {f["path"] for f in list_files(runner.data)}:
+                        if rel not in {f["path"] for f in export_files(runner.data)}:
                             raise BadRequest("soubor není v seznamu")
-                        path = safe_path(runner.data, rel)
+                        # rel is one of our own listed paths; refuse anything resolving outside
+                        path = (runner.data / rel).resolve()
+                        if runner.data.resolve() not in path.parents:
+                            raise BadRequest("neplatná cesta")
                         self._send(200, path.read_bytes(), "application/octet-stream")
                     else:
                         self._error("nenalezeno", 404)

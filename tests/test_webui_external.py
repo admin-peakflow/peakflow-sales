@@ -166,6 +166,12 @@ class Export(unittest.TestCase):
         self.data = Path(self.tmp.name)
         (self.data / "out").mkdir()
         (self.data / "out" / "leady.csv").write_text("skore;nabidka\n1;x\n", encoding="utf-8")
+        (self.data / "_archiv" / "2026-11" / "out").mkdir(parents=True)
+        (self.data / "_archiv" / "2026-11" / "out" / "leady.csv").write_text(
+            "old", encoding="utf-8"
+        )
+        (self.data / "grizly-cache").mkdir()
+        (self.data / "grizly-cache" / "x.jsonl").write_text("{}", encoding="utf-8")
         (self.data / "logs").mkdir()
         (self.data / "logs" / "run.log").write_text("secret log", encoding="utf-8")
         h = webui.make_handler(
@@ -192,10 +198,16 @@ class Export(unittest.TestCase):
         self.assertEqual(self.get("/api/export/files", TOKEN)[0], 401)  # feed token can't read
         status, body = self.get("/api/export/files", self.EXPORT)
         self.assertEqual(status, 200)
-        self.assertEqual([f["path"] for f in json.loads(body)["files"]], ["out/leady.csv"])
+        self.assertEqual(
+            [f["path"] for f in json.loads(body)["files"]],
+            ["_archiv/2026-11/out/leady.csv", "out/leady.csv"],
+        )
+        self.assertEqual(
+            self.get("/api/export/file?path=_archiv/2026-11/out/leady.csv", self.EXPORT)[1], b"old"
+        )
         status, body = self.get("/api/export/file?path=out/leady.csv", self.EXPORT)
         self.assertEqual((status, body), (200, b"skore;nabidka\n1;x\n"))
-        for bad in ("logs/run.log", "../etc/passwd", "out/../logs/run.log"):
+        for bad in ("logs/run.log", "../etc/passwd", "out/../logs/run.log", "grizly-cache/x.jsonl"):
             self.assertEqual(self.get(f"/api/export/file?path={bad}", self.EXPORT)[0], 400, bad)
 
     def test_off_without_token(self) -> None:
